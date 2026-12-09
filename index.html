@@ -167,7 +167,7 @@
       letter-spacing: 0;
       line-height: 1.4;
     }
-    @media (max-width: 639px) { #mainHeader .nav-link { font-size: 14px; } }
+    @media (max-width: 767px) { #mainHeader .nav-link { font-size: 14px; } }
     @media (max-width: 399px) { #mainHeader nav { padding-left: 16px; padding-right: 16px; } #mainHeader .nav-link { font-size: 13px; } }
 
 
@@ -1110,23 +1110,25 @@
   <header id="mainHeader" class="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none">
     <nav class="pointer-events-auto relative max-w-4xl mx-auto mt-4 px-6 h-14 bg-white/80 backdrop-blur-md rounded-full border border-neutral-200/60 shadow-sm flex items-center justify-between gap-2 text-neutral-900">
       <a href="index.html" class="flex items-center shrink-0">
-        <img id="navLogo" src="logo-black.png" alt="Red Thread" class="h-4 sm:h-5 w-auto object-contain">
+        <img src="Content/Brand%20Logos/thread-icon.svg" alt="Red Thread" class="sm:hidden h-5 w-5 object-contain">
+        <img id="navLogo" src="logo-black.png" alt="Red Thread" class="hidden sm:block h-4 md:h-5 w-auto object-contain">
       </a>
 
-      <div class="flex flex-1 justify-center sm:flex-none sm:absolute sm:left-1/2 sm:-translate-x-1/2 items-center gap-4 sm:gap-10 font-['SF_Pro_Text',-apple-system,BlinkMacSystemFont,'Helvetica_Neue',sans-serif]">
+      <div class="flex flex-1 justify-center md:flex-none md:absolute md:left-1/2 md:-translate-x-1/2 items-center gap-3.5 xs:gap-4 sm:gap-6 md:gap-7 lg:gap-8 font-['SF_Pro_Text',-apple-system,BlinkMacSystemFont,'Helvetica_Neue',sans-serif]">
         <a href="about.html" class="nav-link text-neutral-900 hover:text-neutral-500 transition-colors">About</a>
-        <a href="tech.html" class="nav-link text-neutral-900 hover:text-neutral-500 transition-colors">Our Tech</a>
-        <a href="#how-it-works" class="nav-link hidden sm:inline-block text-neutral-900 hover:text-neutral-500 transition-colors">How It Works</a>
-        <a href="#case-studies" class="nav-link text-neutral-900 hover:text-neutral-500 transition-colors">Our Work</a>
+        <a href="tech.html" class="nav-link text-neutral-900 hover:text-neutral-500 transition-colors"><span class="md:hidden">Tech</span><span class="hidden md:inline">Our Tech</span></a>
+        <a href="#how-it-works" class="nav-link hidden lg:inline-block text-neutral-900 hover:text-neutral-500 transition-colors">How It Works</a>
+        <a href="#case-studies" class="nav-link text-neutral-900 hover:text-neutral-500 transition-colors"><span class="md:hidden">Work</span><span class="hidden md:inline">Our Work</span></a>
+        <a href="newsroom.html" class="nav-link text-neutral-900 hover:text-neutral-500 transition-colors">Newsroom</a>
       </div>
 
       <div class="flex items-center shrink-0">
-        <a id="navCtaMobile" href="#contact-faq" class="sm:hidden flex items-center justify-center w-6 h-6 rounded-full bg-neutral-900 text-white shadow-none active:scale-95 transition-all" aria-label="Let's chat">
+        <a id="navCtaMobile" href="#contact-faq" class="md:hidden flex items-center justify-center w-6 h-6 rounded-full bg-neutral-900 text-white shadow-none active:scale-95 transition-all" aria-label="Let's chat">
           <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z"/>
           </svg>
         </a>
-        <a id="navCtaDesktop" href="#contact-faq" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-full bg-neutral-900 text-white font-medium text-[16px] leading-[1.4] tracking-normal hover:bg-neutral-800 transition-all">
+        <a id="navCtaDesktop" href="#contact-faq" class="hidden md:inline-flex items-center justify-center px-4 py-2 rounded-full bg-neutral-900 text-white font-medium text-[16px] leading-[1.4] tracking-normal hover:bg-neutral-800 transition-all">
           Let's chat.
         </a>
       </div>
@@ -2449,6 +2451,7 @@
         <div class="flex flex-wrap items-center gap-6 text-neutral-500 pb-1">
           <a href="about.html" class="hover:text-neutral-900 transition-colors">About</a>
           <a href="tech.html" class="hover:text-neutral-900 transition-colors">Our Tech</a>
+          <a href="newsroom.html" class="hover:text-neutral-900 transition-colors">Newsroom</a>
           <a href="privacy.html" class="hover:text-neutral-900 transition-colors">Privacy policy</a>
           <a href="terms.html" class="hover:text-neutral-900 transition-colors">Terms of service</a>
           <div class="flex items-center gap-4">
@@ -4530,7 +4533,7 @@
 
     function linkClasses(theme, el) {
       const isHow = (el.getAttribute('href') || '').includes('how-it-works');
-      const hide = isHow ? 'hidden sm:inline-block ' : '';
+      const hide = isHow ? 'hidden lg:inline-block ' : '';
       const base = 'nav-link ' + hide + 'transition-colors ';
       if (theme === 'light') {
         return base + 'text-neutral-900/80 hover:text-black';
@@ -4542,8 +4545,8 @@
       header.className = 'fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none';
       logo.src = 'logo-black.png';
       links.forEach((l) => { l.className = linkClasses('light', l); });
-      if (ctaDesktop) ctaDesktop.className = 'hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-full bg-neutral-900 text-white font-medium text-[16px] leading-[1.4] tracking-normal hover:bg-neutral-800 transition-all';
-      if (ctaMobile) ctaMobile.className = 'sm:hidden flex items-center justify-center w-6 h-6 rounded-full bg-neutral-900 text-white transition-all';
+      if (ctaDesktop) ctaDesktop.className = 'hidden md:inline-flex items-center justify-center px-4 py-2 rounded-full bg-neutral-900 text-white font-medium text-[16px] leading-[1.4] tracking-normal hover:bg-neutral-800 transition-all';
+      if (ctaMobile) ctaMobile.className = 'md:hidden flex items-center justify-center w-6 h-6 rounded-full bg-neutral-900 text-white transition-all';
     }
 
     window.addEventListener('scroll', updateHeader, { passive: true });
