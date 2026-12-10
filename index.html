@@ -53,7 +53,7 @@
 
           fontFamily: {
 
-            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'sans-serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
 
             mono: ['"SF Mono"', 'ui-monospace', 'monospace'],
 
@@ -129,26 +129,26 @@
 
       padding: 0;
 
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
-      letter-spacing: -0.015em;
+      letter-spacing: -0.011em;
 
       -webkit-font-smoothing: antialiased;
 
     }
 
     h1, h2, h3, h4, #mainHeader {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     /* Apple HIG line-spacing system */
     h1, h2 {
-      line-height: 1.1;
-      letter-spacing: -0.02em;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
     }
     h3, h4 {
-      line-height: 1.375; /* leading-snug */
-      letter-spacing: 0;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
     }
     p, li {
       line-height: 1.5; /* leading-relaxed */
@@ -161,10 +161,10 @@
 
     #mainHeader .nav-link {
       white-space: nowrap;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 16px;
       font-weight: 500;
-      letter-spacing: 0;
+      letter-spacing: -0.01em;
       line-height: 1.4;
     }
     @media (max-width: 767px) { #mainHeader .nav-link { font-size: 14px; } }
@@ -1101,7 +1101,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
 </head>
 
-<body class="bg-white text-neutral-900 font-sans antialiased overflow-x-clip">
+<body class="bg-white text-[#1f2025] font-sans antialiased overflow-x-clip">
   <div id="svhProbe" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none"></div>
 
 
@@ -1114,7 +1114,7 @@
         <img id="navLogo" src="logo-black.png" alt="Red Thread" class="hidden sm:block h-4 md:h-5 w-auto object-contain">
       </a>
 
-      <div class="flex flex-1 justify-center md:flex-none md:absolute md:left-1/2 md:-translate-x-1/2 items-center gap-3.5 xs:gap-4 sm:gap-6 md:gap-7 lg:gap-8 font-['SF_Pro_Text',-apple-system,BlinkMacSystemFont,'Helvetica_Neue',sans-serif]">
+      <div class="flex flex-1 justify-center md:flex-none md:absolute md:left-1/2 md:-translate-x-1/2 items-center gap-3.5 xs:gap-4 sm:gap-6 md:gap-7 lg:gap-8 font-sans">
         <a href="about.html" class="nav-link text-neutral-900 hover:text-neutral-500 transition-colors">About</a>
         <a href="tech.html" class="nav-link text-neutral-900 hover:text-neutral-500 transition-colors"><span class="md:hidden">Tech</span><span class="hidden md:inline">Our Tech</span></a>
         <a href="#how-it-works" class="nav-link hidden lg:inline-block text-neutral-900 hover:text-neutral-500 transition-colors">How It Works</a>
@@ -1155,10 +1155,10 @@
     <!-- Intro: headline dead-centre in the first viewport; it shrinks and fades as the screen rises into shot -->
     <div id="heroText" class="absolute inset-x-0 top-0 z-10 h-[100svh] flex flex-col items-center justify-center pointer-events-none">
     <div id="heroTextInner" class="flex flex-col items-center will-change-transform pb-[4svh]">
-    <h1 class="text-5xl md:text-[72px] font-semibold tracking-tight leading-[1.05]" style="color:var(--hero-h1,#fff)">
+    <h1 class="text-5xl md:text-[72px] font-semibold tracking-[-0.03em] leading-[1.05]" style="color:var(--hero-h1,#fff)">
       Creator-powered.<br>Commercial impact.
     </h1>
-    <h2 class="text-xl md:text-2xl font-medium mt-6" style="color:var(--hero-sub,rgba(255,255,255,.78));text-shadow:0 1px 20px rgba(0,0,0,.4)">
+    <h2 class="text-xl md:text-2xl font-medium tracking-[-0.015em] leading-[1.3] mt-6" style="color:var(--hero-sub,rgba(255,255,255,.78));text-shadow:0 1px 20px rgba(0,0,0,.4)">
       Global Creator marketing agency powered by creator instinct.
     </h2>
     </div>
@@ -1220,10 +1220,10 @@
 
   <!-- MANIFESTO COPY -->
 <div class="max-w-3xl mx-auto text-center mt-16 mb-20 px-6 relative z-20 reveal">
-  <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-neutral-900 leading-[1.1] mb-6 [text-wrap:balance]">
+  <h2 class="text-3xl md:text-5xl font-bold tracking-[-0.03em] text-[#1f2025] leading-[1.08] mb-6 [text-wrap:balance]">
     Enterprise strategy.<br>Native creator instinct.
   </h2>
-  <p class="text-lg text-neutral-600 leading-relaxed [text-wrap:pretty]">
+  <p class="text-lg text-[#1f2025]/65 leading-relaxed [text-wrap:pretty]">
     Creator campaigns should not be treated as isolated, last-minute add-ons. We combine Fortune 500 commercial modelling, raw creator intuition, and absolute operational precision to put creator-led ideation at the undisputed core of your media plan. We turn feed culture into measurable commercial impact.
   </p>
 </div>
@@ -1500,10 +1500,10 @@
   <section id="section-brands" data-theme="light" data-header-theme="light" class="relative z-20 bg-white text-neutral-950 py-16 sm:py-24 px-4 sm:px-8">
 
     <div class="max-w-4xl mx-auto text-center flex flex-col items-center">
-      <h2 class="text-4xl md:text-5xl lg:text-[56px] font-bold tracking-tight text-neutral-900 leading-[1.05]">
+      <h2 class="text-4xl md:text-5xl lg:text-[56px] font-bold tracking-[-0.03em] text-[#1f2025] leading-[1.05]">
         Built for category leaders.
       </h2>
-      <p class="text-lg text-neutral-500 max-w-2xl mt-4 leading-relaxed">
+      <p class="text-lg text-[#1f2025]/65 max-w-2xl mt-4 leading-relaxed">
         The specialist influencer marketing agency behind high-impact creator campaigns for the world's most ambitious brands.
       </p>
     </div>
@@ -1537,7 +1537,7 @@
 
   <!-- 05. CAPABILITIES BENTO WITH INTERACTIVE MICRO-WIDGETS & SCRIMS -->
 
-  <section id="tech-bento" data-theme="light" data-header-theme="light" class="w-[calc(100%-1rem)] md:w-[calc(100%-2rem)] lg:w-[calc(100%-3rem)] mx-auto bg-[linear-gradient(to_bottom,#EBEFF8_0%,#D7D3F9_100%)] text-neutral-900 rounded-[32px] md:rounded-[40px] shadow-[inset_0_1px_4px_rgba(0,0,0,0.04)] relative z-20 overflow-hidden py-16 md:py-24 mb-6">
+  <section id="tech-bento" data-theme="light" data-header-theme="light" class="w-[calc(100%-1rem)] md:w-[calc(100%-2rem)] lg:w-[calc(100%-3rem)] mx-auto bg-[linear-gradient(to_bottom,#EBEFF8_0%,#D7D3F9_100%)] text-[#1f2025] rounded-[32px] md:rounded-[40px] shadow-[inset_0_1px_4px_rgba(0,0,0,0.04)] relative z-20 overflow-hidden py-16 md:py-24 mb-6">
 
     <!-- Soft concentric arcs, echoing the Bevel health-records bento -->
     <div class="absolute inset-0 pointer-events-none z-0" aria-hidden="true">
@@ -1547,10 +1547,10 @@
     </div>
 
     <div class="max-w-4xl mx-auto px-6 mb-12 sm:mb-16 relative z-10 text-center flex flex-col items-center">
-      <h2 class="text-4xl md:text-5xl lg:text-[56px] font-bold tracking-tight text-neutral-900 leading-[1.05]">
+      <h2 class="text-4xl md:text-5xl lg:text-[56px] font-bold tracking-[-0.03em] text-[#1f2025] leading-[1.05]">
         Culture, meet commerce.
       </h2>
-      <p class="text-lg text-neutral-600 max-w-2xl mt-4 leading-relaxed">
+      <p class="text-lg text-[#1f2025]/65 max-w-2xl mt-4 leading-relaxed">
         How we blend custom software, un-siloed creator selection, and real-time performance tracking to build campaigns that actually connect.
       </p>
     </div>
@@ -1560,12 +1560,12 @@
       <!-- Top Row: ThreadOS (Full Width with Waveform) -->
       <div class="bento-card bg-[#F3F6FC] border border-white shadow-[0_10px_40px_rgba(40,90,140,0.10),0_1px_3px_rgba(40,90,140,0.06)] rounded-[32px] overflow-hidden transition-all duration-500 w-full p-7 md:p-12 flex flex-col md:flex-row gap-6 md:gap-8 justify-between md:justify-start items-stretch md:items-center min-h-[380px] md:min-h-[400px]">
         <div class="w-full md:w-5/12 flex flex-col justify-center">
-          <i class="ph-light ph-intersect text-3xl md:text-4xl text-neutral-900 mb-4 block"></i>
-          <span class="text-xs font-medium tracking-wider text-neutral-500 mb-1.5 block">Proprietary technology</span>
-          <h3 class="text-xl md:text-4xl font-bold tracking-tight text-neutral-900 leading-snug mb-2 md:mb-3 [text-wrap:balance]">
+          <i class="ph-light ph-intersect text-3xl md:text-4xl text-[#1f2025] mb-4 block"></i>
+          <span class="text-xs font-medium tracking-wider text-[#1f2025]/50 mb-1.5 block">Proprietary technology</span>
+          <h3 class="text-xl md:text-4xl font-bold tracking-[-0.025em] text-[#1f2025] leading-[1.15] mb-2 md:mb-3 [text-wrap:balance]">
             The centralised campaign operating system.
           </h3>
-          <p class="text-xs md:text-base text-neutral-600 leading-relaxed [text-wrap:pretty]">
+          <p class="text-xs md:text-base text-[#1f2025]/65 leading-relaxed [text-wrap:pretty]">
             End-to-end execution. Shortlisting, vetting, contracting, and payments handled in one frictionless workspace.
           </p>
           <div class="mt-5 md:mt-8">
@@ -1587,9 +1587,9 @@
         <!-- Attention Engine -->
         <div class="bento-card bg-[#F1F3FC] border border-white shadow-[0_10px_40px_rgba(40,90,140,0.10),0_1px_3px_rgba(40,90,140,0.06)] rounded-[32px] overflow-hidden transition-all duration-500 p-7 flex flex-col justify-between min-h-[380px]">
           <div>
-            <i class="ph-light ph-waveform text-3xl text-neutral-900 mb-4 block"></i>
-            <h3 class="text-xl font-bold tracking-tight text-neutral-900 leading-snug mb-2">Attention Engine™</h3>
-            <p class="text-xs text-neutral-600 leading-relaxed">Predictive media modelling. Strip the guesswork out of forecasting. Track high-intent clicks and compound intelligence with every campaign.</p>
+            <i class="ph-light ph-waveform text-3xl text-[#1f2025] mb-4 block"></i>
+            <h3 class="text-xl font-bold tracking-[-0.015em] text-[#1f2025] leading-[1.3] mb-2">Attention Engine™</h3>
+            <p class="text-xs text-[#1f2025]/65 leading-relaxed">Predictive media modelling. Strip the guesswork out of forecasting. Track high-intent clicks and compound intelligence with every campaign.</p>
           </div>
           <div class="glass-frame mt-6">
             <div class="glass-inner h-32 p-4 flex items-end gap-2 relative">
@@ -1606,9 +1606,9 @@
         <!-- Matchmaking -->
         <div class="bento-card bg-[#EEF3FC] border border-white shadow-[0_10px_40px_rgba(40,90,140,0.10),0_1px_3px_rgba(40,90,140,0.06)] rounded-[32px] overflow-hidden transition-all duration-500 p-7 flex flex-col justify-between min-h-[380px]">
           <div>
-            <i class="ph-light ph-users-three text-3xl text-neutral-900 mb-4 block"></i>
-            <h3 class="text-xl font-bold tracking-tight text-neutral-900 leading-snug mb-2">Zero talent bias.</h3>
-            <p class="text-xs text-neutral-600 leading-relaxed">No rosters. Zero talent bias. We map real audience data to identify trusted voices, backed by human-led vetting for complete brand safety.</p>
+            <i class="ph-light ph-users-three text-3xl text-[#1f2025] mb-4 block"></i>
+            <h3 class="text-xl font-bold tracking-[-0.015em] text-[#1f2025] leading-[1.3] mb-2">Zero talent bias.</h3>
+            <p class="text-xs text-[#1f2025]/65 leading-relaxed">No rosters. Zero talent bias. We map real audience data to identify trusted voices, backed by human-led vetting for complete brand safety.</p>
           </div>
           <div class="glass-frame mt-6">
             <div class="glass-inner h-32 flex items-center justify-center">
@@ -1626,9 +1626,9 @@
         <!-- Paid Scaling -->
         <div class="bento-card bg-[#F3F0FB] border border-white shadow-[0_10px_40px_rgba(40,90,140,0.10),0_1px_3px_rgba(40,90,140,0.06)] rounded-[32px] overflow-hidden transition-all duration-500 p-7 flex flex-col justify-between min-h-[380px]">
           <div>
-            <i class="ph-light ph-trend-up text-3xl text-neutral-900 mb-4 block"></i>
-            <h3 class="text-xl font-bold tracking-tight text-neutral-900 leading-snug mb-2">Paid scaling.</h3>
-            <p class="text-xs text-neutral-600 leading-relaxed">Turn organic hits into high-performing ad assets with dedicated paid social management and seamless usage licensing.</p>
+            <i class="ph-light ph-trend-up text-3xl text-[#1f2025] mb-4 block"></i>
+            <h3 class="text-xl font-bold tracking-[-0.015em] text-[#1f2025] leading-[1.3] mb-2">Paid scaling.</h3>
+            <p class="text-xs text-[#1f2025]/65 leading-relaxed">Turn organic hits into high-performing ad assets with dedicated paid social management and seamless usage licensing.</p>
           </div>
           <div class="glass-frame mt-6">
             <div class="glass-inner h-32 relative flex items-end p-3">
@@ -1643,9 +1643,9 @@
         <!-- Shoppable Streaming -->
         <div class="bento-card bg-[#F0F2F9] border border-white shadow-[0_10px_40px_rgba(40,90,140,0.10),0_1px_3px_rgba(40,90,140,0.06)] rounded-[32px] overflow-hidden transition-all duration-500 p-7 flex flex-col justify-between min-h-[380px]">
           <div>
-            <i class="ph-light ph-broadcast text-3xl text-neutral-900 mb-4 block"></i>
-            <h3 class="text-xl font-bold tracking-tight text-neutral-900 leading-snug mb-2">Instant revenue.</h3>
-            <p class="text-xs text-neutral-600 leading-relaxed">Seamlessly bridge the gap between live video and real-time checkout. By embedding interactive shoppable experiences directly into creator streams, we convert spontaneous audience intent into measurable sales.</p>
+            <i class="ph-light ph-broadcast text-3xl text-[#1f2025] mb-4 block"></i>
+            <h3 class="text-xl font-bold tracking-[-0.015em] text-[#1f2025] leading-[1.3] mb-2">Instant revenue.</h3>
+            <p class="text-xs text-[#1f2025]/65 leading-relaxed">Seamlessly bridge the gap between live video and real-time checkout. By embedding interactive shoppable experiences directly into creator streams, we convert spontaneous audience intent into measurable sales.</p>
           </div>
           <div class="glass-frame mt-6">
             <div class="glass-inner h-32 p-3 flex flex-col gap-2 justify-end">
@@ -1670,8 +1670,8 @@
 
   <section id="how-it-works" data-theme="dark" data-header-theme="dark" class="w-full rounded-t-[32px] md:rounded-t-[40px] bg-[#1f2025] pt-24 md:pt-40 pb-10 md:pb-20 relative z-20" style="box-shadow:0 1px 0 #1f2025;--how-card-h:min(620px,calc(100svh - 8rem))">
     <div class="max-w-[1472px] mx-auto px-4 mb-6 md:mb-10 text-center">
-      <h2 id="process-title" class="text-[clamp(2.5rem,5vw,4rem)] font-semibold tracking-[-0.03em] leading-none text-white [text-wrap:balance]">How it works.</h2>
-      <p class="text-[clamp(1.125rem,1.4vw,1.5rem)] font-normal tracking-normal leading-[1.3] text-white/60 mt-4 max-w-2xl mx-auto [text-wrap:balance]">How we take a campaign from initial audience mapping through to launch, measurement, and ongoing refinement.</p>
+      <h2 id="process-title" class="text-[clamp(2.5rem,5vw,4rem)] font-semibold tracking-[-0.03em] leading-[1.04] text-white [text-wrap:balance]">How it works.</h2>
+      <p class="text-[clamp(1.125rem,1.4vw,1.5rem)] font-normal tracking-[-0.015em] leading-[1.3] text-white/60 mt-4 max-w-2xl mx-auto [text-wrap:balance]">How we take a campaign from initial audience mapping through to launch, measurement, and ongoing refinement.</p>
     </div>
 
     <!-- ATTENTION ENGINE visual: scattered signal in, ordered attention out (Seen / Considered / Chosen) -->
@@ -1692,8 +1692,8 @@
     </div>
 
     <div class="max-w-[1472px] mx-auto px-4 mb-20 md:mb-28 text-center">
-      <h3 class="text-[clamp(1.5rem,2.4vw,2.125rem)] font-semibold tracking-[-0.025em] leading-[1.1] text-white [text-wrap:balance]">Powered by our proprietary Attention Engine&trade;.</h3>
-      <p class="text-[clamp(1.0625rem,1.3vw,1.375rem)] font-normal tracking-normal leading-[1.35] text-white/60 mt-3 max-w-2xl mx-auto [text-wrap:balance]">We ingest scattered cultural signals and output concentrated commercial impact across every phase of your campaign.</p>
+      <h3 class="text-[clamp(1.5rem,2.4vw,2.125rem)] font-semibold tracking-[-0.025em] leading-[1.15] text-white [text-wrap:balance]">Powered by our proprietary Attention Engine&trade;.</h3>
+      <p class="text-[clamp(1.0625rem,1.3vw,1.375rem)] font-normal tracking-[-0.015em] leading-[1.35] text-white/60 mt-3 max-w-2xl mx-auto [text-wrap:balance]">We ingest scattered cultural signals and output concentrated commercial impact across every phase of your campaign.</p>
     </div>
 
     <!-- Desktop: plain vertical flow, each card scrolls off while the laptop stays put. Phones (JS): a swipeable row of cards over one static laptop. -->
@@ -1706,8 +1706,8 @@
         <div class="how-clip absolute inset-0 flex flex-col md:flex-row" style="background:radial-gradient(circle at 75% 100%,rgba(120,150,255,.42),rgba(120,150,255,.2) 12%,rgba(120,150,255,0) 58%),#E6EDFC">
           <div class="how-copy relative z-10 w-full md:w-1/3 px-7 pt-9 md:py-[clamp(2rem,5.6vw,5rem)] md:pl-[clamp(2rem,5.6vw,5rem)] md:pr-0 flex flex-col md:justify-center md:h-full">
             <span class="text-base font-semibold tracking-[-0.01em] text-[#1f2025]/60 mb-3 block">Step 01</span>
-            <h3 class="text-[clamp(2.25rem,4.45vw,4rem)] font-semibold tracking-[-0.03em] leading-none text-[#1f2025] mb-2 [text-wrap:balance]">Creative strategy</h3>
-            <p class="text-[clamp(1.0625rem,1.67vw,1.5rem)] font-normal tracking-normal leading-[1.3] text-[#1f2025]/60 max-w-[34rem] [text-wrap:pretty]">We map social data and cultural signals to find where real attention lives. Human intuition meets machine precision to craft concepts that move audiences and build lasting brand equity.</p>
+            <h3 class="text-[clamp(2.25rem,4.45vw,4rem)] font-semibold tracking-[-0.03em] leading-[1.04] text-[#1f2025] mb-2 [text-wrap:balance]">Creative strategy</h3>
+            <p class="text-[clamp(1.0625rem,1.67vw,1.5rem)] font-normal tracking-[-0.015em] leading-[1.3] text-[#1f2025]/65 max-w-[34rem] [text-wrap:pretty]">We map social data and cultural signals to find where real attention lives. Human intuition meets machine precision to craft concepts that move audiences and build lasting brand equity.</p>
           </div>
 
           <!-- Laptop: position:fixed on desktop (identical spot in every card), so it never moves; each card's clipped window wipes across it and reveals its own dashboard. Travels with the card on phones. -->
@@ -1750,8 +1750,8 @@
         <div class="how-clip absolute inset-0 flex flex-col md:flex-row" style="background:radial-gradient(circle at 75% 100%,rgba(80,160,235,.42),rgba(80,160,235,.2) 12%,rgba(80,160,235,0) 58%),#E3EEFB">
           <div class="how-copy relative z-10 w-full md:w-1/3 px-7 pt-9 md:py-[clamp(2rem,5.6vw,5rem)] md:pl-[clamp(2rem,5.6vw,5rem)] md:pr-0 flex flex-col md:justify-center md:h-full">
             <span class="text-base font-semibold tracking-[-0.01em] text-[#1f2025]/60 mb-3 block">Step 02</span>
-            <h3 class="text-[clamp(2.25rem,4.45vw,4rem)] font-semibold tracking-[-0.03em] leading-none text-[#1f2025] mb-2 [text-wrap:balance]">Creator activation</h3>
-            <p class="text-[clamp(1.0625rem,1.67vw,1.5rem)] font-normal tracking-normal leading-[1.3] text-[#1f2025]/60 max-w-[34rem] [text-wrap:pretty]">End-to-end execution inside our operating system, ThreadOS™. Shortlisting, vetting, contracting, content approvals, and payments — handled in one frictionless workspace.</p>
+            <h3 class="text-[clamp(2.25rem,4.45vw,4rem)] font-semibold tracking-[-0.03em] leading-[1.04] text-[#1f2025] mb-2 [text-wrap:balance]">Creator activation</h3>
+            <p class="text-[clamp(1.0625rem,1.67vw,1.5rem)] font-normal tracking-[-0.015em] leading-[1.3] text-[#1f2025]/65 max-w-[34rem] [text-wrap:pretty]">End-to-end execution inside our operating system, ThreadOS™. Shortlisting, vetting, contracting, content approvals, and payments — handled in one frictionless workspace.</p>
           </div>
 
           <!-- Laptop: position:fixed on desktop (identical spot in every card), so it never moves; each card's clipped window wipes across it and reveals its own dashboard. Travels with the card on phones. -->
@@ -1795,8 +1795,8 @@
         <div class="how-clip absolute inset-0 flex flex-col md:flex-row" style="background:radial-gradient(circle at 75% 100%,rgba(120,125,245,.42),rgba(120,125,245,.2) 12%,rgba(120,125,245,0) 58%),#E8E9FB">
           <div class="how-copy relative z-10 w-full md:w-1/3 px-7 pt-9 md:py-[clamp(2rem,5.6vw,5rem)] md:pl-[clamp(2rem,5.6vw,5rem)] md:pr-0 flex flex-col md:justify-center md:h-full">
             <span class="text-base font-semibold tracking-[-0.01em] text-[#1f2025]/60 mb-3 block">Step 03</span>
-            <h3 class="text-[clamp(2.25rem,4.45vw,4rem)] font-semibold tracking-[-0.03em] leading-none text-[#1f2025] mb-2 [text-wrap:balance]">Paid social amplification</h3>
-            <p class="text-[clamp(1.0625rem,1.67vw,1.5rem)] font-normal tracking-normal leading-[1.3] text-[#1f2025]/60 max-w-[34rem] [text-wrap:pretty]">Turn organic hits into paid scale. We secure native creator account access, usage licensing, and rights — transforming high-performing content into scaled ad assets.</p>
+            <h3 class="text-[clamp(2.25rem,4.45vw,4rem)] font-semibold tracking-[-0.03em] leading-[1.04] text-[#1f2025] mb-2 [text-wrap:balance]">Paid social amplification</h3>
+            <p class="text-[clamp(1.0625rem,1.67vw,1.5rem)] font-normal tracking-[-0.015em] leading-[1.3] text-[#1f2025]/65 max-w-[34rem] [text-wrap:pretty]">Turn organic hits into paid scale. We secure native creator account access, usage licensing, and rights — transforming high-performing content into scaled ad assets.</p>
           </div>
 
           <!-- Laptop: position:fixed on desktop (identical spot in every card), so it never moves; each card's clipped window wipes across it and reveals its own dashboard. Travels with the card on phones. -->
@@ -1849,8 +1849,8 @@
         <div class="how-clip absolute inset-0 flex flex-col md:flex-row" style="background:radial-gradient(circle at 75% 100%,rgba(150,130,245,.42),rgba(150,130,245,.2) 12%,rgba(150,130,245,0) 58%),#ECE8FB">
           <div class="how-copy relative z-10 w-full md:w-1/3 px-7 pt-9 md:py-[clamp(2rem,5.6vw,5rem)] md:pl-[clamp(2rem,5.6vw,5rem)] md:pr-0 flex flex-col md:justify-center md:h-full">
             <span class="text-base font-semibold tracking-[-0.01em] text-[#1f2025]/60 mb-3 block">Step 04</span>
-            <h3 class="text-[clamp(2.25rem,4.45vw,4rem)] font-semibold tracking-[-0.03em] leading-none text-[#1f2025] mb-2 [text-wrap:balance]">Measurement &amp; analytics</h3>
-            <p class="text-[clamp(1.0625rem,1.67vw,1.5rem)] font-normal tracking-normal leading-[1.3] text-[#1f2025]/60 max-w-[34rem] [text-wrap:pretty]">Track real-time engagement and buyer actions through Attention Engine™. Remove guesswork with predictive forecasting and clear visibility on every pound of spend.</p>
+            <h3 class="text-[clamp(2.25rem,4.45vw,4rem)] font-semibold tracking-[-0.03em] leading-[1.04] text-[#1f2025] mb-2 [text-wrap:balance]">Measurement &amp; analytics</h3>
+            <p class="text-[clamp(1.0625rem,1.67vw,1.5rem)] font-normal tracking-[-0.015em] leading-[1.3] text-[#1f2025]/65 max-w-[34rem] [text-wrap:pretty]">Track real-time engagement and buyer actions through Attention Engine™. Remove guesswork with predictive forecasting and clear visibility on every pound of spend.</p>
           </div>
 
           <!-- Laptop: position:fixed on desktop (identical spot in every card), so it never moves; each card's clipped window wipes across it and reveals its own dashboard. Travels with the card on phones. -->
@@ -1894,8 +1894,8 @@
         <div class="how-clip absolute inset-0 flex flex-col md:flex-row" style="background:radial-gradient(circle at 75% 100%,rgba(175,125,240,.42),rgba(175,125,240,.2) 12%,rgba(175,125,240,0) 58%),#F0E8FA">
           <div class="how-copy relative z-10 w-full md:w-1/3 px-7 pt-9 md:py-[clamp(2rem,5.6vw,5rem)] md:pl-[clamp(2rem,5.6vw,5rem)] md:pr-0 flex flex-col md:justify-center md:h-full">
             <span class="text-base font-semibold tracking-[-0.01em] text-[#1f2025]/60 mb-3 block">Step 05</span>
-            <h3 class="text-[clamp(2.25rem,4.45vw,4rem)] font-semibold tracking-[-0.03em] leading-none text-[#1f2025] mb-2 [text-wrap:balance]">Smarter every time</h3>
-            <p class="text-[clamp(1.0625rem,1.67vw,1.5rem)] font-normal tracking-normal leading-[1.3] text-[#1f2025]/60 max-w-[34rem] [text-wrap:pretty]">Every campaign makes the next one smarter. Performance data feeds directly back into Fred AI, constantly sharpening our creator targeting and stretching your budget further.</p>
+            <h3 class="text-[clamp(2.25rem,4.45vw,4rem)] font-semibold tracking-[-0.03em] leading-[1.04] text-[#1f2025] mb-2 [text-wrap:balance]">Smarter every time</h3>
+            <p class="text-[clamp(1.0625rem,1.67vw,1.5rem)] font-normal tracking-[-0.015em] leading-[1.3] text-[#1f2025]/65 max-w-[34rem] [text-wrap:pretty]">Every campaign makes the next one smarter. Performance data feeds directly back into Fred AI, constantly sharpening our creator targeting and stretching your budget further.</p>
           </div>
 
           <!-- Laptop: position:fixed on desktop (identical spot in every card), so it never moves; each card's clipped window wipes across it and reveals its own dashboard. Travels with the card on phones. -->
@@ -1949,10 +1949,10 @@
   <section id="global-section" data-theme="dark" data-header-theme="dark" class="-mt-px w-full rounded-b-[32px] md:rounded-b-[40px] bg-[#1f2025] pt-10 md:pt-20 pb-14 md:pb-36 relative overflow-hidden text-center z-20 text-white">
 
     <div class="max-w-4xl mx-auto px-4 sm:px-8 relative z-10 mb-12 sm:mb-16">
-      <h2 class="text-[clamp(2.5rem,5vw,4rem)] font-semibold tracking-[-0.03em] leading-none text-white [text-wrap:balance]">
+      <h2 class="text-[clamp(2.5rem,5vw,4rem)] font-semibold tracking-[-0.03em] leading-[1.04] text-white [text-wrap:balance]">
         Global scale. Local resonance.
       </h2>
-      <p class="text-[clamp(1.125rem,1.4vw,1.5rem)] font-normal tracking-normal leading-[1.3] text-white/60 max-w-2xl mx-auto mt-4 [text-wrap:balance]">
+      <p class="text-[clamp(1.125rem,1.4vw,1.5rem)] font-normal tracking-[-0.015em] leading-[1.3] text-white/60 max-w-2xl mx-auto mt-4 [text-wrap:balance]">
         Combining worldwide infrastructure with local market nuance. No awkward translations&nbsp;&ndash;&nbsp;just authentic creator resonance in every market.
       </p>
     </div>
@@ -2038,12 +2038,12 @@
 
   <!-- 05.5 CREATOR THEATRE -->
 
-<section id="creators-section" data-theme="light" data-header-theme="light" class="pt-24 sm:pt-32 pb-12 sm:pb-16 bg-white text-neutral-900 relative overflow-x-hidden z-30">
+<section id="creators-section" data-theme="light" data-header-theme="light" class="pt-24 sm:pt-32 pb-12 sm:pb-16 bg-white text-[#1f2025] relative overflow-x-hidden z-30">
   <div class="max-w-4xl mx-auto px-4 sm:px-8 text-center mb-12 sm:mb-16 relative z-10">
-    <h2 class="text-[clamp(2.5rem,5vw,4rem)] font-semibold tracking-[-0.03em] leading-none text-[#1f2025]">
+    <h2 class="text-[clamp(2.5rem,5vw,4rem)] font-semibold tracking-[-0.03em] leading-[1.04] text-[#1f2025]">
       <span class="block">Whoever they are.</span><span class="block">Wherever they are.</span>
     </h2>
-    <p class="text-[clamp(1.125rem,1.4vw,1.5rem)] font-normal tracking-normal leading-[1.3] text-[#1f2025]/60 max-w-2xl mx-auto mt-4 [text-wrap:balance]">
+    <p class="text-[clamp(1.125rem,1.4vw,1.5rem)] font-normal tracking-[-0.015em] leading-[1.3] text-[#1f2025]/65 max-w-2xl mx-auto mt-4 [text-wrap:balance]">
       We don&rsquo;t manage talent&nbsp;&ndash;&nbsp;we discover it. Free from roster bias, we map real audience data to identify the exact voices shaping culture and connect them directly to your brand.
     </p>
   </div>
@@ -2150,15 +2150,15 @@
 
     <!-- 07. CASE STUDIES (Apple Keynote Accordion) -->
 
-  <section id="case-studies" data-theme="light" data-header-theme="light" class="pt-8 md:pt-16 lg:pt-20 pb-12 md:pb-24 lg:pb-32 bg-white text-neutral-900 relative overflow-visible md:overflow-hidden z-20">
+  <section id="case-studies" data-theme="light" data-header-theme="light" class="pt-8 md:pt-16 lg:pt-20 pb-12 md:pb-24 lg:pb-32 bg-white text-[#1f2025] relative overflow-visible md:overflow-hidden z-20">
     <div class="max-w-7xl mx-auto px-6 sm:px-8 overflow-visible">
 
       <!-- Section Header -->
       <div class="mb-10 md:mb-16 text-center">
-        <h2 class="text-[clamp(2.5rem,5vw,4rem)] font-semibold tracking-[-0.03em] leading-none text-[#1f2025] [text-wrap:balance]">
+        <h2 class="text-[clamp(2.5rem,5vw,4rem)] font-semibold tracking-[-0.03em] leading-[1.04] text-[#1f2025] [text-wrap:balance]">
           From award-winning<br class="hidden sm:block"> to scroll-stopping.
         </h2>
-        <p class="text-[clamp(1.125rem,1.4vw,1.5rem)] font-normal tracking-normal leading-[1.3] text-[#1f2025]/60 mt-4 max-w-2xl mx-auto [text-wrap:balance]">
+        <p class="text-[clamp(1.125rem,1.4vw,1.5rem)] font-normal tracking-[-0.015em] leading-[1.3] text-[#1f2025]/65 mt-4 max-w-2xl mx-auto [text-wrap:balance]">
           Real campaigns, verified performance, and culture-first creative that moves the needle.
         </p>
       </div>
@@ -2184,7 +2184,7 @@
               <button type="button" class="case-view-more-btn" aria-expanded="false" aria-label="View more">^</button>
               <div class="case-expanded-body w-full h-full flex flex-col md:flex-row justify-between items-end p-8 md:p-12 relative z-10">
                 <div class="case-copy max-w-xl md:w-[58%] flex flex-col justify-end bg-black/30 backdrop-blur-xl border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.28)] rounded-3xl p-6">
-                  <h3 class="text-2xl sm:text-3xl font-bold text-white mb-1.5 leading-snug [text-wrap:balance]">Overcoming legacy friction.</h3>
+                  <h3 class="text-2xl sm:text-3xl font-bold tracking-[-0.015em] text-white mb-1.5 leading-[1.25] [text-wrap:balance]">Overcoming legacy friction.</h3>
                   <p class="text-base sm:text-lg font-semibold text-neutral-200 mt-2 line-clamp-2">Generating massive brand exposure and deep trust for AI presentation software.</p>
                   <p class="text-sm text-neutral-200 mt-3 leading-relaxed max-w-xl [text-wrap:pretty]">We deployed our Attention Engine™ framework to focus entirely on deep viewer retention. By integrating Gamma seamlessly into creators' existing workflows within the 'Personal Development' vertical, we delivered unscripted, real-world validation at scale.</p>
         </div>
@@ -2221,7 +2221,7 @@
               <button type="button" class="case-view-more-btn" aria-expanded="false" aria-label="View more">^</button>
               <div class="case-expanded-body w-full h-full flex flex-col md:flex-row justify-between items-end p-8 md:p-12 relative z-10">
                 <div class="case-copy max-w-xl md:w-[58%] flex flex-col justify-end bg-black/30 backdrop-blur-xl border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.28)] rounded-3xl p-6">
-                  <h3 class="text-2xl sm:text-3xl font-bold text-white mb-1.5 leading-snug [text-wrap:balance]">Nuts of the Roundtable</h3>
+                  <h3 class="text-2xl sm:text-3xl font-bold tracking-[-0.015em] text-white mb-1.5 leading-[1.25] [text-wrap:balance]">Nuts of the Roundtable</h3>
                   <p class="text-base sm:text-lg font-semibold text-neutral-200 mt-2 line-clamp-2">Turning health taboos into a heroic cultural moment.</p>
                   <p class="text-sm text-neutral-200 mt-3 leading-relaxed max-w-xl [text-wrap:pretty]">We cast creators as knights at Hedingham Castle to bypass traditional health-ad apathy. By reframing routine check-ups as a royal code, high-concept storytelling turned a medical chore into an unmissable campaign.</p>
         </div>
@@ -2258,7 +2258,7 @@
               <button type="button" class="case-view-more-btn" aria-expanded="false" aria-label="View more">^</button>
               <div class="case-expanded-body w-full h-full flex flex-col md:flex-row justify-between items-end p-8 md:p-12 relative z-10">
                 <div class="case-copy max-w-xl md:w-[58%] flex flex-col justify-end bg-black/30 backdrop-blur-xl border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.28)] rounded-3xl p-6">
-                  <h3 class="text-2xl sm:text-3xl font-bold text-white mb-1.5 leading-snug [text-wrap:balance]">Just Go</h3>
+                  <h3 class="text-2xl sm:text-3xl font-bold tracking-[-0.015em] text-white mb-1.5 leading-[1.25] [text-wrap:balance]">Just Go</h3>
                   <p class="text-base sm:text-lg font-semibold text-neutral-200 mt-2 line-clamp-2">Converting passive travel interest into active booking intent.</p>
                   <p class="text-sm text-neutral-200 mt-3 leading-relaxed max-w-xl [text-wrap:pretty]">We partnered with creators to deliver platform-native storytelling grounded in real lived experience. By focusing on how Ireland feels rather than just where it is, we turned tourism marketing into relatable human narratives.</p>
           </div>
@@ -2295,7 +2295,7 @@
               <button type="button" class="case-view-more-btn" aria-expanded="false" aria-label="View more">^</button>
               <div class="case-expanded-body w-full h-full flex flex-col md:flex-row justify-between items-end p-8 md:p-12 relative z-10">
                 <div class="case-copy max-w-xl md:w-[58%] flex flex-col justify-end bg-black/30 backdrop-blur-xl border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.28)] rounded-3xl p-6">
-                  <h3 class="text-2xl sm:text-3xl font-bold text-white mb-1.5 leading-snug [text-wrap:balance]">Well, that&rsquo;s refreshing.</h3>
+                  <h3 class="text-2xl sm:text-3xl font-bold tracking-[-0.015em] text-white mb-1.5 leading-[1.25] [text-wrap:balance]">Well, that&rsquo;s refreshing.</h3>
                   <p class="text-base sm:text-lg font-semibold text-neutral-200 mt-2 line-clamp-2">Embedding product utility directly into summer culture.</p>
                   <p class="text-sm text-neutral-200 mt-3 leading-relaxed max-w-xl [text-wrap:pretty]">We deployed 19 creators to capture genuine summer moments&nbsp;&ndash;&nbsp;seaside swims, park picnics, and festival runs. By shifting the focus from product flavour to summer feeling, we built high-volume engagement across feeds.</p>
     </div>
@@ -2331,7 +2331,7 @@
     <div class="relative z-10 max-w-4xl mx-auto px-6 sm:px-8">
       <i class="ph-light ph-quotes text-[28px] text-neutral-300 block mb-5" aria-hidden="true"></i>
 
-      <blockquote id="testimonial-quote" class="text-[clamp(1.375rem,2.3vw,1.875rem)] font-normal text-neutral-800 leading-[1.4] tracking-[-0.012em] [text-wrap:pretty] max-w-3xl transition-opacity duration-200">
+      <blockquote id="testimonial-quote" class="text-[clamp(1.375rem,2.3vw,1.875rem)] font-normal text-[#1f2025] leading-[1.35] tracking-[-0.015em] [text-wrap:pretty] max-w-3xl transition-opacity duration-200">
         &ldquo;The work landed exactly as we&rsquo;d hoped, hitting KPIs with our 18&ndash;35 male audience while being exactly the kind of fun, engaging content the campaign called for, all delivered on time and to budget.&rdquo;
       </blockquote>
 
@@ -2345,30 +2345,30 @@
           decoding="async"
         />
         <span class="block w-px h-3 bg-neutral-300" aria-hidden="true"></span>
-        <span id="testimonial-author" class="font-semibold text-neutral-900 tracking-[-0.005em]">Adam Cadman</span>
-        <span id="testimonial-title" class="font-normal text-neutral-500">Snr Marketing Manager, Movember UK</span>
+        <span id="testimonial-author" class="font-semibold text-[#1f2025] tracking-[-0.005em]">Adam Cadman</span>
+        <span id="testimonial-title" class="font-normal text-[#1f2025]/50">Snr Marketing Manager, Movember UK</span>
       </div>
     </div>
   </section>
 
 
   <!-- Manifesto Banner Section -->
-  <section id="philosophy" data-theme="light" data-header-theme="light" class="bg-white text-neutral-900 pt-20 relative overflow-hidden z-20">
+  <section id="philosophy" data-theme="light" data-header-theme="light" class="bg-white text-[#1f2025] pt-20 relative overflow-hidden z-20">
     <div class="max-w-7xl mx-auto px-6 sm:px-8 pb-20 border-b border-neutral-200 text-center">
       <h2 id="philosophy-title" class="font-semibold tracking-[-0.03em] leading-[1.08] text-[#1f2025] [text-wrap:balance]">
         <span class="block text-[clamp(1.875rem,4.6vw,3.75rem)]">Creator instinct, amplified by proprietary tech.</span>
-        <span class="block mt-3 sm:mt-4 text-[clamp(1.375rem,3.1vw,2.5rem)] text-[#9b9ba1]">Built on proof, not promises.</span>
+        <span class="block mt-3 sm:mt-4 text-[clamp(1.375rem,3.1vw,2.5rem)] text-[#86868B]">Built on proof, not promises.</span>
       </h2>
     </div>
   </section>
 
   <!-- Unified Contact, FAQ & Footer Section -->
-  <section id="contact-faq" data-theme="light" data-header-theme="light" class="bg-[#F5F5F7] text-neutral-900 pt-24 md:pt-32 pb-12 relative z-20">
+  <section id="contact-faq" data-theme="light" data-header-theme="light" class="bg-[#F5F5F7] text-[#1f2025] pt-24 md:pt-32 pb-12 relative z-20">
   <div class="max-w-7xl mx-auto px-6 sm:px-8">
     <div id="terminal" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start pb-20 border-b border-black/[0.08]">
 
       <div class="lg:col-span-5 flex flex-col justify-start pt-2">
-        <h2 class="text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold tracking-[-0.03em] text-neutral-900 leading-[1.02] [text-wrap:balance]">
+        <h2 class="text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold tracking-[-0.03em] text-[#1f2025] leading-[1.02] [text-wrap:balance]">
           Ready when you are.
         </h2>
       </div>
@@ -2405,62 +2405,62 @@
 
     <!-- Original Accordion FAQ (Light Mode) -->
     <div id="faq" class="pt-16 pb-8">
-      <h2 class="text-[clamp(2rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] text-neutral-900 leading-[1.05] mb-10">Frequently asked.</h2>
+      <h2 class="text-[clamp(2rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] text-[#1f2025] leading-[1.05] mb-10">Frequently asked.</h2>
 
       <div class="flex flex-col gap-2">
         <div class="faq-item border-b border-black/[0.08]">
           <button class="faq-trigger w-full py-6 flex items-center gap-4 text-left focus:outline-none">
             <span class="shrink-0 w-11 h-11 rounded-full bg-white border border-black/[0.08] flex items-center justify-center"><i class="ph-light ph-shield-check text-[22px] text-neutral-700" aria-hidden="true"></i></span>
-            <span class="faq-question flex-1 text-[17px] sm:text-lg font-medium tracking-[-0.01em] text-neutral-900">How does Red Thread guarantee brand safety with creators?</span>
+            <span class="faq-question flex-1 text-[17px] sm:text-lg font-medium tracking-[-0.015em] text-[#1f2025]">How does Red Thread guarantee brand safety with creators?</span>
             <i class="faq-icon ph-light ph-plus shrink-0 text-[22px] text-neutral-500 transition-transform duration-300" aria-hidden="true"></i>
           </button>
           <div class="faq-answer grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
-            <div class="overflow-hidden"><p class="pb-6 pl-[3.75rem] pr-10 text-neutral-500 text-[15px] leading-relaxed max-w-3xl">We vet every creator partner through proprietary safety screening and human vetting before contract execution, ensuring complete brand alignment.</p></div>
+            <div class="overflow-hidden"><p class="pb-6 pl-[3.75rem] pr-10 text-[#1f2025]/65 text-[15px] leading-relaxed max-w-3xl">We vet every creator partner through proprietary safety screening and human vetting before contract execution, ensuring complete brand alignment.</p></div>
           </div>
         </div>
         <div class="faq-item border-b border-black/[0.08]">
           <button class="faq-trigger w-full py-6 flex items-center gap-4 text-left focus:outline-none">
             <span class="shrink-0 w-11 h-11 rounded-full bg-white border border-black/[0.08] flex items-center justify-center"><i class="ph-light ph-file-text text-[22px] text-neutral-700" aria-hidden="true"></i></span>
-            <span class="faq-question flex-1 text-[17px] sm:text-lg font-medium tracking-[-0.01em] text-neutral-900">How are creator licensing and global usage rights handled?</span>
+            <span class="faq-question flex-1 text-[17px] sm:text-lg font-medium tracking-[-0.015em] text-[#1f2025]">How are creator licensing and global usage rights handled?</span>
             <i class="faq-icon ph-light ph-plus shrink-0 text-[22px] text-neutral-500 transition-transform duration-300" aria-hidden="true"></i>
           </button>
           <div class="faq-answer grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
-            <div class="overflow-hidden"><p class="pb-6 pl-[3.75rem] pr-10 text-neutral-500 text-[15px] leading-relaxed max-w-3xl">Red Thread handles all licensing, negotiations, and contracting directly. We ensure your legal and brand teams have complete visibility.</p></div>
+            <div class="overflow-hidden"><p class="pb-6 pl-[3.75rem] pr-10 text-[#1f2025]/65 text-[15px] leading-relaxed max-w-3xl">Red Thread handles all licensing, negotiations, and contracting directly. We ensure your legal and brand teams have complete visibility.</p></div>
           </div>
         </div>
         <div class="faq-item border-b border-black/[0.08]">
           <button class="faq-trigger w-full py-6 flex items-center gap-4 text-left focus:outline-none">
             <span class="shrink-0 w-11 h-11 rounded-full bg-white border border-black/[0.08] flex items-center justify-center"><i class="ph-light ph-plugs-connected text-[22px] text-neutral-700" aria-hidden="true"></i></span>
-            <span class="faq-question flex-1 text-[17px] sm:text-lg font-medium tracking-[-0.01em] text-neutral-900">Can ThreadOS™ integrate directly into our internal measurement frameworks?</span>
+            <span class="faq-question flex-1 text-[17px] sm:text-lg font-medium tracking-[-0.015em] text-[#1f2025]">Can ThreadOS™ integrate directly into our internal measurement frameworks?</span>
             <i class="faq-icon ph-light ph-plus shrink-0 text-[22px] text-neutral-500 transition-transform duration-300" aria-hidden="true"></i>
           </button>
           <div class="faq-answer grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
-            <div class="overflow-hidden"><p class="pb-6 pl-[3.75rem] pr-10 text-neutral-500 text-[15px] leading-relaxed max-w-3xl">Yes. ThreadOS™ automates real-time reporting and supports data exports in multiple formats, ensuring seamless integration into your existing internal measurement frameworks.</p></div>
+            <div class="overflow-hidden"><p class="pb-6 pl-[3.75rem] pr-10 text-[#1f2025]/65 text-[15px] leading-relaxed max-w-3xl">Yes. ThreadOS™ automates real-time reporting and supports data exports in multiple formats, ensuring seamless integration into your existing internal measurement frameworks.</p></div>
           </div>
         </div>
       </div>
     </div>
 
       <!-- PAGE FOOTER -->
-      <footer class="pt-8 pb-6 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 text-xs text-neutral-500">
+      <footer class="pt-8 pb-6 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 text-xs text-[#1f2025]/50">
         <div class="flex flex-col items-start gap-3 ml-0 pl-0">
           <img src="logo-black.png" alt="Red Thread" class="h-8 w-auto object-contain block ml-0" loading="lazy" decoding="async" />
-          <p class="text-neutral-500">&copy; 2026 Red Thread Agency Ltd. All rights reserved.</p>
+          <p class="text-[#1f2025]/50">&copy; 2026 Red Thread Agency Ltd. All rights reserved.</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-6 text-neutral-500 pb-1">
-          <a href="about.html" class="hover:text-neutral-900 transition-colors">About</a>
-          <a href="tech.html" class="hover:text-neutral-900 transition-colors">Our Tech</a>
-          <a href="newsroom.html" class="hover:text-neutral-900 transition-colors">Newsroom</a>
-          <a href="privacy.html" class="hover:text-neutral-900 transition-colors">Privacy policy</a>
-          <a href="terms.html" class="hover:text-neutral-900 transition-colors">Terms of service</a>
+        <div class="flex flex-wrap items-center gap-6 text-[#1f2025]/65 pb-1">
+          <a href="about.html" class="hover:text-[#1f2025] transition-colors">About</a>
+          <a href="tech.html" class="hover:text-[#1f2025] transition-colors">Our Tech</a>
+          <a href="newsroom.html" class="hover:text-[#1f2025] transition-colors">Newsroom</a>
+          <a href="privacy.html" class="hover:text-[#1f2025] transition-colors">Privacy policy</a>
+          <a href="terms.html" class="hover:text-[#1f2025] transition-colors">Terms of service</a>
           <div class="flex items-center gap-4">
             <a
               href="https://www.linkedin.com/company/redthreadagency"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Red Thread on LinkedIn"
-              class="text-neutral-900 hover:text-neutral-500 transition-colors"
+              class="text-[#1f2025]/65 hover:text-[#1f2025] transition-colors"
             >
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
@@ -2471,7 +2471,7 @@
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Red Thread on Instagram"
-              class="text-neutral-900 hover:text-neutral-500 transition-colors"
+              class="text-[#1f2025]/65 hover:text-[#1f2025] transition-colors"
             >
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>

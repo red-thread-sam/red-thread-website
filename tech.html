@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB" class="bg-neutral-950 text-neutral-950 font-sans">
+<html lang="en-GB" class="bg-neutral-950 text-[#1f2025] font-sans">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,8 +20,8 @@
         },
         extend: {
           fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'sans-serif'],
-            mono: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'sans-serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           },
         }
       }
@@ -31,8 +31,8 @@
     body, button, input, textarea, select {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
-      letter-spacing: -0.015em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.011em;
       -webkit-font-smoothing: antialiased;
     }
     html {
@@ -41,34 +41,34 @@
     body {
       background-color: #0a0a0a !important;
       color: #0a0a0a;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
-      letter-spacing: -0.015em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.011em;
       margin: 0;
       padding: 0;
       min-height: 0;
     }
     /* Keep section header lockups on the shared face */
     h1, h2, h3, h4, #mainHeader {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     /* Apple HIG line-spacing system */
     h1, h2 {
-      line-height: 1.1;
-      letter-spacing: -0.02em;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
     }
     h3, h4 {
-      line-height: 1.375; /* leading-snug */
-      letter-spacing: 0;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
     }
     p, li, body {
       line-height: 1.5; /* leading-relaxed */
     }
     #mainHeader .nav-link {
       white-space: nowrap;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 16px;
       font-weight: 500;
-      letter-spacing: 0;
+      letter-spacing: -0.01em;
       line-height: 1.4;
     }
     @media (max-width: 767px) { #mainHeader .nav-link { font-size: 14px; } }
@@ -247,7 +247,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
 </head>
-<body class="font-sans bg-neutral-950 text-neutral-950 antialiased overflow-x-clip">
+<body class="font-sans bg-neutral-950 text-[#1f2025] antialiased overflow-x-clip">
 
   <!-- Floating pill navigation (matches index) -->
   <header id="mainHeader" class="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 pointer-events-none">
@@ -257,7 +257,7 @@
         <img id="navLogo" src="logo-black.png" alt="Red Thread" class="hidden sm:block h-4 md:h-5 w-auto object-contain">
       </a>
 
-      <div class="flex flex-1 justify-center md:flex-none md:absolute md:left-1/2 md:-translate-x-1/2 items-center gap-3.5 xs:gap-4 sm:gap-6 md:gap-7 lg:gap-8 font-['SF_Pro_Text',-apple-system,BlinkMacSystemFont,'Helvetica_Neue',sans-serif]">
+      <div class="flex flex-1 justify-center md:flex-none md:absolute md:left-1/2 md:-translate-x-1/2 items-center gap-3.5 xs:gap-4 sm:gap-6 md:gap-7 lg:gap-8 font-sans">
         <a href="about.html" class="nav-link text-neutral-900 hover:text-neutral-500 transition-colors">About</a>
         <a href="tech.html" class="nav-link text-neutral-900 hover:text-neutral-500 transition-colors" aria-current="page"><span class="md:hidden">Tech</span><span class="hidden md:inline">Our Tech</span></a>
         <a href="index.html#how-it-works" class="nav-link hidden lg:inline-block text-neutral-900 hover:text-neutral-500 transition-colors">How It Works</a>
@@ -284,7 +284,7 @@
     <section id="hero" data-theme="light" data-header-theme="light" class="relative z-10 bg-white overflow-hidden" aria-labelledby="hero-title">
       <div class="relative h-[100svh] flex items-center justify-center px-5 sm:px-8">
         <canvas id="heroParticles" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
-        <h1 id="hero-title" class="relative z-10 w-fit mx-auto -mt-[12svh] text-center text-[#1f2025] font-semibold tracking-[-0.035em] leading-[1.06] text-[clamp(2.25rem,6.2vw,5.5rem)]">
+        <h1 id="hero-title" class="relative z-10 w-fit mx-auto -mt-[12svh] text-center text-[#1f2025] font-semibold tracking-[-0.03em] leading-[1.06] text-[clamp(2.25rem,6.2vw,5.5rem)]">
           <span class="block md:whitespace-nowrap">Data meets culture.</span>
           <span class="block md:whitespace-nowrap">Software meets scale.</span>
         </h1>
@@ -297,16 +297,16 @@
           <div class="lg:col-span-6">
             <h2 class="text-[clamp(2rem,4.4vw,3.75rem)] font-semibold tracking-[-0.03em] text-[#1f2025] leading-[1.04]">
               Less guesswork.<br>
-              <span class="text-[#1f2025]/45">Measurable commercial impact.</span>
+              <span class="text-[#86868B]">Measurable commercial impact.</span>
             </h2>
           </div>
 
           <!-- Right Column: Matched Vertical Paragraph Block -->
           <div class="lg:col-span-6 space-y-6">
-            <p class="text-[clamp(1.0625rem,1.4vw,1.375rem)] text-[#1f2025]/60 leading-[1.35] [text-wrap:pretty]">
+            <p class="text-[clamp(1.0625rem,1.4vw,1.375rem)] text-[#1f2025]/65 leading-[1.35] tracking-[-0.015em] [text-wrap:pretty]">
               We didn’t build technology to replace creator instinct; we built it to prove its value. We got frustrated watching global brands treat creator campaigns as chaotic, siloed tactics.
             </p>
-            <p class="text-[clamp(1.0625rem,1.4vw,1.375rem)] text-[#1f2025]/60 leading-[1.35] [text-wrap:pretty]">
+            <p class="text-[clamp(1.0625rem,1.4vw,1.375rem)] text-[#1f2025]/65 leading-[1.35] tracking-[-0.015em] [text-wrap:pretty]">
               By combining predictive measurement with absolute operational precision, our software ensures creator marketing sits at the head table alongside traditional PR, media, and creative.
             </p>
           </div>
@@ -322,10 +322,10 @@
       <div class="relative z-10 w-full">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
           <div class="max-w-4xl mx-auto px-4 sm:px-8 text-center">
-            <h2 class="text-[clamp(2.5rem,5vw,4rem)] font-semibold tracking-[-0.03em] text-white leading-none">
+            <h2 class="text-[clamp(2.5rem,5vw,4rem)] font-semibold tracking-[-0.03em] text-white leading-[1.04]">
               ThreadOS™ &amp; Beyond.
             </h2>
-            <p class="text-[clamp(1.125rem,1.4vw,1.5rem)] font-normal mt-4 max-w-2xl mx-auto leading-[1.3] [text-wrap:balance]">
+            <p class="text-[clamp(1.125rem,1.4vw,1.5rem)] font-normal mt-4 max-w-2xl mx-auto tracking-[-0.015em] leading-[1.3] [text-wrap:balance]">
               <span class="text-white/60">Engineered for predictable performance.</span>
             </p>
           </div>
@@ -343,7 +343,7 @@
         <!-- Bento: asymmetric tiles, tinted like "How it works" -->
         <div class="mt-20 sm:mt-28 w-full">
           <div class="max-w-[1472px] mx-auto px-4 text-center">
-            <h3 class="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-[-0.03em] leading-[1.05] text-white mb-8 [text-wrap:balance]">Our Proprietary Stack.</h3>
+            <h3 class="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-[-0.025em] leading-[1.15] text-white mb-8 [text-wrap:balance]">Our Proprietary Stack.</h3>
           </div>
 
           <div id="stackCarouselViewport" class="w-full">
@@ -352,9 +352,9 @@
             <div class="bento-card md:col-span-2 lg:col-span-12 lg:flex-row lg:min-h-[440px] w-[85%] min-h-[520px] flex-shrink-0 snap-center md:w-full md:min-w-0 md:snap-align-none rounded-[32px] flex flex-col overflow-hidden relative shadow-[0_1px_2px_rgba(0,0,0,0.12)]" style="background:radial-gradient(circle at 80% 100%,rgba(150,130,255,.4),rgba(150,130,255,.18) 12%,rgba(150,130,255,0) 58%),#E8E9FB">
               <div class="relative z-10 p-8 sm:p-10 lg:w-[42%] lg:flex lg:flex-col lg:justify-center">
                 <i class="ph-light ph-intersect text-[28px] text-[#1f2025] mb-5 block" aria-hidden="true"></i>
-                <span class="text-base font-semibold tracking-[-0.01em] text-[#1f2025]/60 mb-3 block">01 | ThreadOS™</span>
-                <h4 class="text-[clamp(1.5rem,2.2vw,2.25rem)] font-semibold tracking-[-0.03em] leading-[1.05] text-[#1f2025] mb-3 [text-wrap:balance]">End-to-end campaign management.</h4>
-                <p class="text-[15px] sm:text-base leading-[1.4] text-[#1f2025]/60 [text-wrap:pretty]">Our proprietary platform, built from the ground up and tested daily on live briefs across global markets and verticals. Manages shortlisting, vetting, contracting, negotiations, content approvals, and real-time reporting in one system.</p>
+                <span class="text-base font-semibold tracking-[-0.01em] text-[#1f2025]/50 mb-3 block">01 | ThreadOS™</span>
+                <h4 class="text-[clamp(1.5rem,2.2vw,2.25rem)] font-semibold tracking-[-0.025em] leading-[1.15] text-[#1f2025] mb-3 [text-wrap:balance]">End-to-end campaign management.</h4>
+                <p class="text-[15px] sm:text-base leading-[1.6] text-[#1f2025]/65 [text-wrap:pretty]">Our proprietary platform, built from the ground up and tested daily on live briefs across global markets and verticals. Manages shortlisting, vetting, contracting, negotiations, content approvals, and real-time reporting in one system.</p>
               </div>
               <div class="relative flex-1 min-h-[320px] px-6 pb-8 pt-2 sm:px-10 lg:py-10 flex items-center justify-center">
                 <div class="absolute inset-x-[15%] bottom-6 h-40 rounded-full blur-3xl opacity-25 pointer-events-none" style="background:linear-gradient(90deg,#EC4899,#F43F5E)" aria-hidden="true"></div>
@@ -373,9 +373,9 @@
             <div class="bento-card lg:col-span-4 lg:min-h-[560px] w-[85%] min-h-[520px] flex-shrink-0 snap-center md:w-full md:min-w-0 md:snap-align-none rounded-[32px] flex flex-col overflow-hidden relative shadow-[0_1px_2px_rgba(0,0,0,0.12)]" style="background:radial-gradient(circle at 70% 100%,rgba(120,150,255,.42),rgba(120,150,255,.2) 12%,rgba(120,150,255,0) 58%),#E6EDFC">
               <div class="relative z-10 p-8 sm:p-10 ">
                 <i class="ph-light ph-cpu text-[28px] text-[#1f2025] mb-5 block" aria-hidden="true"></i>
-                <span class="text-base font-semibold tracking-[-0.01em] text-[#1f2025]/60 mb-3 block">02 | Fred AI</span>
-                <h4 class="text-[clamp(1.5rem,2.2vw,2.25rem)] font-semibold tracking-[-0.03em] leading-[1.05] text-[#1f2025] mb-3 [text-wrap:balance]">Your context-aware campaign co-pilot.</h4>
-                <p class="text-[15px] sm:text-base leading-[1.4] text-[#1f2025]/60 [text-wrap:pretty]">Custom-built to strip friction out of every brief. Fred AI acts as an active co-pilot designed to identify real-time performance bottlenecks and streamline complex workflows, driving absolute operational precision from casting to final payment.</p>
+                <span class="text-base font-semibold tracking-[-0.01em] text-[#1f2025]/50 mb-3 block">02 | Fred AI</span>
+                <h4 class="text-[clamp(1.5rem,2.2vw,2.25rem)] font-semibold tracking-[-0.025em] leading-[1.15] text-[#1f2025] mb-3 [text-wrap:balance]">Your context-aware campaign co-pilot.</h4>
+                <p class="text-[15px] sm:text-base leading-[1.6] text-[#1f2025]/65 [text-wrap:pretty]">Custom-built to strip friction out of every brief. Fred AI acts as an active co-pilot designed to identify real-time performance bottlenecks and streamline complex workflows, driving absolute operational precision from casting to final payment.</p>
               </div>
               <div class="relative mt-auto px-5 pb-5 sm:px-6 sm:pb-6 pt-2">
                 <div class="absolute inset-x-10 bottom-0 h-28 rounded-full blur-3xl opacity-25 pointer-events-none" style="background:linear-gradient(90deg,#EC4899,#F43F5E)" aria-hidden="true"></div>
@@ -399,9 +399,9 @@
             <div class="bento-card lg:col-span-4 lg:min-h-[560px] w-[85%] min-h-[520px] flex-shrink-0 snap-center md:w-full md:min-w-0 md:snap-align-none rounded-[32px] flex flex-col overflow-hidden relative shadow-[0_1px_2px_rgba(0,0,0,0.12)]" style="background:radial-gradient(circle at 70% 100%,rgba(120,170,255,.4),rgba(120,170,255,.18) 12%,rgba(120,170,255,0) 58%),#E3EEFB">
               <div class="relative z-10 p-8 sm:p-10 ">
                 <i class="ph-light ph-waveform text-[28px] text-[#1f2025] mb-5 block" aria-hidden="true"></i>
-                <span class="text-base font-semibold tracking-[-0.01em] text-[#1f2025]/60 mb-3 block">03 | Attention Engine™</span>
-                <h4 class="text-[clamp(1.5rem,2.2vw,2.25rem)] font-semibold tracking-[-0.03em] leading-[1.05] text-[#1f2025] mb-3 [text-wrap:balance]">Predictive media modelling.</h4>
-                <p class="text-[15px] sm:text-base leading-[1.4] text-[#1f2025]/60 [text-wrap:pretty]">Our proprietary forecasting tool built to remove the guesswork. By mapping subcultures and analysing historical data, it accurately forecasts campaign benchmarks before a contract is signed, ensuring creator activity drives real commercial impact.</p>
+                <span class="text-base font-semibold tracking-[-0.01em] text-[#1f2025]/50 mb-3 block">03 | Attention Engine™</span>
+                <h4 class="text-[clamp(1.5rem,2.2vw,2.25rem)] font-semibold tracking-[-0.025em] leading-[1.15] text-[#1f2025] mb-3 [text-wrap:balance]">Predictive media modelling.</h4>
+                <p class="text-[15px] sm:text-base leading-[1.6] text-[#1f2025]/65 [text-wrap:pretty]">Our proprietary forecasting tool built to remove the guesswork. By mapping subcultures and analysing historical data, it accurately forecasts campaign benchmarks before a contract is signed, ensuring creator activity drives real commercial impact.</p>
               </div>
               <div class="relative mt-auto px-5 pb-5 sm:px-6 sm:pb-6 pt-2">
                 <div class="absolute inset-x-10 bottom-0 h-28 rounded-full blur-3xl opacity-25 pointer-events-none" style="background:linear-gradient(90deg,#EC4899,#F43F5E)" aria-hidden="true"></div>
@@ -432,9 +432,9 @@
             <div class="bento-card md:col-span-2 lg:col-span-4 lg:min-h-[560px] w-[85%] min-h-[520px] flex-shrink-0 snap-center md:w-full md:min-w-0 md:snap-align-none rounded-[32px] flex flex-col overflow-hidden relative shadow-[0_1px_2px_rgba(0,0,0,0.12)]" style="background:radial-gradient(circle at 70% 100%,rgba(170,130,240,.4),rgba(170,130,240,.18) 12%,rgba(170,130,240,0) 58%),#ECE8FB">
               <div class="relative z-10 p-8 sm:p-10 ">
                 <i class="ph-light ph-arrows-clockwise text-[28px] text-[#1f2025] mb-5 block" aria-hidden="true"></i>
-                <span class="text-base font-semibold tracking-[-0.01em] text-[#1f2025]/60 mb-3 block">04 | Continuous Optimisation</span>
-                <h4 class="text-[clamp(1.5rem,2.2vw,2.25rem)] font-semibold tracking-[-0.03em] leading-[1.05] text-[#1f2025] mb-3 [text-wrap:balance]">Smarter with every campaign.</h4>
-                <p class="text-[15px] sm:text-base leading-[1.4] text-[#1f2025]/60 [text-wrap:pretty]">We get smarter the longer we work together. Continuous feedback loops refine our strategy on every brief, ensuring we deliver better results and a smoother experience for creators, our team, and client partners.</p>
+                <span class="text-base font-semibold tracking-[-0.01em] text-[#1f2025]/50 mb-3 block">04 | Continuous Optimisation</span>
+                <h4 class="text-[clamp(1.5rem,2.2vw,2.25rem)] font-semibold tracking-[-0.025em] leading-[1.15] text-[#1f2025] mb-3 [text-wrap:balance]">Smarter with every campaign.</h4>
+                <p class="text-[15px] sm:text-base leading-[1.6] text-[#1f2025]/65 [text-wrap:pretty]">We get smarter the longer we work together. Continuous feedback loops refine our strategy on every brief, ensuring we deliver better results and a smoother experience for creators, our team, and client partners.</p>
               </div>
               <div class="relative mt-auto px-5 pb-5 sm:px-6 sm:pb-6 pt-2">
                 <div class="absolute inset-x-10 bottom-0 h-28 rounded-full blur-3xl opacity-25 pointer-events-none" style="background:linear-gradient(90deg,#EC4899,#F43F5E)" aria-hidden="true"></div>
@@ -462,10 +462,10 @@
         <div class="rounded-[32px] md:rounded-[40px] bg-[#F5F5F7] px-6 py-20 sm:py-28 text-center">
           <h2 class="text-[clamp(2.25rem,5vw,4rem)] font-semibold tracking-[-0.03em] text-[#1f2025] leading-[1.04] [text-wrap:balance]">
             Ready to scale with software,<br>
-            <span class="text-[#1f2025]/45">not spreadsheets?</span>
+            <span class="text-[#86868B]">not spreadsheets?</span>
           </h2>
 
-          <p class="text-[clamp(1.0625rem,1.4vw,1.375rem)] text-[#1f2025]/60 max-w-xl mx-auto mt-5 mb-9 leading-[1.35] [text-wrap:pretty]">
+          <p class="text-[clamp(1.0625rem,1.4vw,1.375rem)] text-[#1f2025]/65 max-w-xl mx-auto mt-5 mb-9 leading-[1.35] tracking-[-0.015em] [text-wrap:pretty]">
             Get in touch to see how ThreadOS™ and Fred AI transform how global brands run creator campaigns.
           </p>
 
@@ -481,27 +481,27 @@
   </main>
 
   <!-- Light footer — continuous with white CTA above -->
-  <footer data-header-theme="light" class="bg-white py-12 px-4 sm:px-8 text-neutral-600 text-xs w-full relative z-20">
+  <footer data-header-theme="light" class="bg-white py-12 px-4 sm:px-8 text-[#1f2025]/65 text-xs w-full relative z-20">
     <div class="max-w-7xl mx-auto">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div class="flex flex-col items-start gap-3 ml-0 pl-0">
           <img src="logo-black.png" alt="Red Thread" class="h-8 w-auto object-contain block ml-0" loading="lazy" decoding="async" />
-          <p class="text-neutral-500">&copy; 2026 Red Thread Agency Ltd. All rights reserved.</p>
+          <p class="text-[#1f2025]/50">&copy; 2026 Red Thread Agency Ltd. All rights reserved.</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-6 text-neutral-600 pb-1">
-          <a href="about.html" class="text-neutral-600 hover:text-black transition-colors">About</a>
-          <a href="tech.html" class="text-neutral-600 hover:text-black transition-colors" aria-current="page">Our Tech</a>
-          <a href="newsroom.html" class="text-neutral-600 hover:text-black transition-colors">Newsroom</a>
-          <a href="privacy.html" class="text-neutral-600 hover:text-black transition-colors">Privacy policy</a>
-          <a href="terms.html" class="text-neutral-600 hover:text-black transition-colors">Terms of service</a>
+        <div class="flex flex-wrap items-center gap-6 text-[#1f2025]/65 pb-1">
+          <a href="about.html" class="text-[#1f2025]/65 hover:text-[#1f2025] transition-colors">About</a>
+          <a href="tech.html" class="text-[#1f2025]/65 hover:text-[#1f2025] transition-colors" aria-current="page">Our Tech</a>
+          <a href="newsroom.html" class="text-[#1f2025]/65 hover:text-[#1f2025] transition-colors">Newsroom</a>
+          <a href="privacy.html" class="text-[#1f2025]/65 hover:text-[#1f2025] transition-colors">Privacy policy</a>
+          <a href="terms.html" class="text-[#1f2025]/65 hover:text-[#1f2025] transition-colors">Terms of service</a>
           <div class="flex items-center gap-4">
             <a
               href="https://www.linkedin.com/company/redthreadagency"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Red Thread on LinkedIn"
-              class="text-neutral-600 hover:text-black transition-colors"
+              class="text-[#1f2025]/65 hover:text-[#1f2025] transition-colors"
             >
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
@@ -512,7 +512,7 @@
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Red Thread on Instagram"
-              class="text-neutral-600 hover:text-black transition-colors"
+              class="text-[#1f2025]/65 hover:text-[#1f2025] transition-colors"
             >
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>

@@ -91,7 +91,7 @@
             magentaPink: '#E040FB',
           },
           fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'sans-serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
             mono: ['"SF Mono"', 'ui-monospace', 'monospace'],
           },
         }
@@ -101,7 +101,7 @@
   <style>
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       letter-spacing: -0.011em;
       -webkit-font-smoothing: antialiased;
       background-color: #ffffff;
@@ -109,13 +109,15 @@
       line-height: 1.5;
     }
     h1, h2, h3, h4 { text-wrap: balance; }
+    h1, h2 { line-height: 1.05; letter-spacing: -0.03em; }
+    h3, h4 { line-height: 1.3; letter-spacing: -0.015em; }
     p, li { text-wrap: pretty; }
     #mainHeader .nav-link {
       white-space: nowrap;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 16px;
       font-weight: 500;
-      letter-spacing: 0;
+      letter-spacing: -0.01em;
       line-height: 1.4;
     }
     @media (max-width: 767px) { #mainHeader .nav-link { font-size: 14px; } }
@@ -135,7 +137,7 @@
         <img id="navLogo" src="logo-black.png" alt="Red Thread" class="hidden sm:block h-4 md:h-5 w-auto object-contain">
       </a>
 
-      <div class="flex flex-1 justify-center md:flex-none md:absolute md:left-1/2 md:-translate-x-1/2 items-center gap-3.5 xs:gap-4 sm:gap-6 md:gap-7 lg:gap-8 font-['SF_Pro_Text',-apple-system,BlinkMacSystemFont,'Helvetica_Neue',sans-serif]">
+      <div class="flex flex-1 justify-center md:flex-none md:absolute md:left-1/2 md:-translate-x-1/2 items-center gap-3.5 xs:gap-4 sm:gap-6 md:gap-7 lg:gap-8 font-sans">
         <a href="about.html" class="nav-link text-neutral-900 hover:text-neutral-500 transition-colors">About</a>
         <a href="tech.html" class="nav-link text-neutral-900 hover:text-neutral-500 transition-colors"><span class="md:hidden">Tech</span><span class="hidden md:inline">Our Tech</span></a>
         <a href="index.html#how-it-works" class="nav-link hidden lg:inline-block text-neutral-900 hover:text-neutral-500 transition-colors">How It Works</a>
@@ -179,10 +181,10 @@
               <img src="Content/Newsroom/uk-under-16-social-media-ban.webp" alt="Silhouette of a family holding hands on a hillside at sunset" width="1600" height="1067" class="nr-art w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500 ease-out" fetchpriority="high" decoding="async">
             </div>
             <div class="md:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
-              <p class="nr-card-eyebrow flex items-baseline gap-3"><span class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#1f2025]/60">Insights</span> <span class="text-[13px] text-[#1f2025]/45">3 min read</span></p>
-              <h2 class="nr-card-title mt-4 tracking-[-0.025em] group-hover:opacity-75 transition-opacity">
-                <span class="block text-[1.35rem] md:text-[1.4rem] lg:text-[1.65rem] font-semibold leading-[1.14] text-[#1f2025]">The UK under-16 social media ban is official.</span>
-                <span class="block mt-1.5 text-[1.05rem] md:text-[1.05rem] lg:text-[1.2rem] font-medium tracking-[-0.018em] leading-[1.24] text-[#86868B]">What it means for child safety, brands, and attention.</span>
+              <p class="nr-card-eyebrow flex items-baseline gap-3"><span class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#1f2025]/50">Insights</span> <span class="text-[13px] text-[#1f2025]/50">3 min read</span></p>
+              <h2 class="nr-card-title mt-4 tracking-[-0.015em] group-hover:opacity-75 transition-opacity">
+                <span class="block text-[1.35rem] md:text-[1.4rem] lg:text-[1.65rem] font-semibold leading-[1.25] text-[#1f2025]">The UK under-16 social media ban is official.</span>
+                <span class="block mt-1.5 text-[1.05rem] md:text-[1.05rem] lg:text-[1.2rem] font-medium tracking-[-0.015em] leading-[1.3] text-[#86868B]">What it means for child safety, brands, and attention.</span>
               </h2>
             </div>
           </a>
@@ -203,10 +205,10 @@
                 </div>
               </div>
               <div class="pt-4">
-                <p class="nr-card-eyebrow flex items-baseline gap-3"><span class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#1f2025]/60">Announcements</span> <span class="text-[13px] text-[#1f2025]/45">2 min read</span></p>
-                <h3 class="nr-card-title mt-2 text-[1.3rem] sm:text-[1.45rem] font-semibold tracking-[-0.022em] leading-[1.18] text-[#1f2025] group-hover:text-[#1f2025]/70 transition-colors">Welcome to the Red Thread Newsroom</h3>
-                <p class="mt-2 text-[15px] leading-[1.55] text-[#1f2025]/65">One home for our product releases, campaign stories and thinking on where creator marketing goes next.</p>
-                <p class="nr-card-date mt-3 text-[13px] text-[#1f2025]/45"><time datetime="2026-12-08">8 December 2026</time></p>
+                <p class="nr-card-eyebrow flex items-baseline gap-3"><span class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#1f2025]/50">Announcements</span> <span class="text-[13px] text-[#1f2025]/50">2 min read</span></p>
+                <h3 class="nr-card-title mt-2 text-[1.3rem] sm:text-[1.45rem] font-semibold tracking-[-0.015em] leading-[1.25] text-[#1f2025] group-hover:text-[#1f2025]/70 transition-colors">Welcome to the Red Thread Newsroom</h3>
+                <p class="mt-2 text-[15px] leading-[1.6] text-[#1f2025]/65">One home for our product releases, campaign stories and thinking on where creator marketing goes next.</p>
+                <p class="nr-card-date mt-3 text-[13px] text-[#1f2025]/50"><time datetime="2026-12-08">8 December 2026</time></p>
               </div>
             </a>
           </article>
@@ -218,10 +220,10 @@
                 <img src="Content/Case%20Studies/movember-resized.webp" alt="Three creators dressed as knights around a table for Movember's Nuts of the Roundtable campaign" class="nr-art w-full h-full object-cover object-[center_35%] group-hover:scale-[1.02] transition-transform duration-500 ease-out" loading="lazy" decoding="async">
               </div>
               <div class="pt-4">
-                <p class="nr-card-eyebrow flex items-baseline gap-3"><span class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#1f2025]/60">Case Studies</span> <span class="text-[13px] text-[#1f2025]/45">4 min read</span></p>
-                <h3 class="nr-card-title mt-2 text-[1.3rem] sm:text-[1.45rem] font-semibold tracking-[-0.022em] leading-[1.18] text-[#1f2025] group-hover:text-[#1f2025]/70 transition-colors">Nuts of the Roundtable: turning a health taboo into a cultural moment</h3>
-                <p class="mt-2 text-[15px] leading-[1.55] text-[#1f2025]/65">How we cast creators as knights at Hedingham Castle to make routine check-ups for Movember impossible to scroll past.</p>
-                <p class="nr-card-date mt-3 text-[13px] text-[#1f2025]/45"><time datetime="2026-12-03">3 December 2026</time></p>
+                <p class="nr-card-eyebrow flex items-baseline gap-3"><span class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#1f2025]/50">Case Studies</span> <span class="text-[13px] text-[#1f2025]/50">4 min read</span></p>
+                <h3 class="nr-card-title mt-2 text-[1.3rem] sm:text-[1.45rem] font-semibold tracking-[-0.015em] leading-[1.25] text-[#1f2025] group-hover:text-[#1f2025]/70 transition-colors">Nuts of the Roundtable: turning a health taboo into a cultural moment</h3>
+                <p class="mt-2 text-[15px] leading-[1.6] text-[#1f2025]/65">How we cast creators as knights at Hedingham Castle to make routine check-ups for Movember impossible to scroll past.</p>
+                <p class="nr-card-date mt-3 text-[13px] text-[#1f2025]/50"><time datetime="2026-12-03">3 December 2026</time></p>
               </div>
             </a>
           </article>
@@ -240,9 +242,9 @@
                 </div>
               </div>
               <div class="pt-4">
-                <p class="nr-card-eyebrow flex items-baseline gap-3"><span class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#1f2025]/60">Insights</span> <span class="text-[13px] text-[#1f2025]/45">6 min read</span></p>
-                <h3 class="nr-card-title mt-2 text-[1.3rem] sm:text-[1.45rem] font-semibold tracking-[-0.022em] leading-[1.18] text-[#1f2025] group-hover:text-[#1f2025]/70 transition-colors">Why creator partnerships can&rsquo;t be a last-minute add-on</h3>
-                <p class="nr-card-date mt-3 text-[13px] text-[#1f2025]/45"><time datetime="2026-11-26">26 November 2026</time></p>
+                <p class="nr-card-eyebrow flex items-baseline gap-3"><span class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#1f2025]/50">Insights</span> <span class="text-[13px] text-[#1f2025]/50">6 min read</span></p>
+                <h3 class="nr-card-title mt-2 text-[1.3rem] sm:text-[1.45rem] font-semibold tracking-[-0.015em] leading-[1.25] text-[#1f2025] group-hover:text-[#1f2025]/70 transition-colors">Why creator partnerships can&rsquo;t be a last-minute add-on</h3>
+                <p class="nr-card-date mt-3 text-[13px] text-[#1f2025]/50"><time datetime="2026-11-26">26 November 2026</time></p>
               </div>
             </a>
           </article>
@@ -254,9 +256,9 @@
                 <img src="Content/Case%20Studies/ireland.webp" alt="Green fields running down to the Atlantic coast in the west of Ireland" class="nr-art w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500 ease-out" loading="lazy" decoding="async">
               </div>
               <div class="pt-4">
-                <p class="nr-card-eyebrow flex items-baseline gap-3"><span class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#1f2025]/60">Case Studies</span> <span class="text-[13px] text-[#1f2025]/45">4 min read</span></p>
-                <h3 class="nr-card-title mt-2 text-[1.3rem] sm:text-[1.45rem] font-semibold tracking-[-0.022em] leading-[1.18] text-[#1f2025] group-hover:text-[#1f2025]/70 transition-colors">Just Go: how Tourism Ireland turned travel interest into booking intent</h3>
-                <p class="nr-card-date mt-3 text-[13px] text-[#1f2025]/45"><time datetime="2026-11-19">19 November 2026</time></p>
+                <p class="nr-card-eyebrow flex items-baseline gap-3"><span class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#1f2025]/50">Case Studies</span> <span class="text-[13px] text-[#1f2025]/50">4 min read</span></p>
+                <h3 class="nr-card-title mt-2 text-[1.3rem] sm:text-[1.45rem] font-semibold tracking-[-0.015em] leading-[1.25] text-[#1f2025] group-hover:text-[#1f2025]/70 transition-colors">Just Go: how Tourism Ireland turned travel interest into booking intent</h3>
+                <p class="nr-card-date mt-3 text-[13px] text-[#1f2025]/50"><time datetime="2026-11-19">19 November 2026</time></p>
               </div>
             </a>
           </article>
@@ -268,9 +270,9 @@
                 <img src="Content/Tech/attention-engine.webp" alt="The Attention Engine forecast view in ThreadOS, showing creator verticals and a projected attention curve" class="nr-art w-full h-full object-cover object-left-top group-hover:scale-[1.02] transition-transform duration-500 ease-out" loading="lazy" decoding="async">
               </div>
               <div class="pt-4">
-                <p class="nr-card-eyebrow flex items-baseline gap-3"><span class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#1f2025]/60">Product</span> <span class="text-[13px] text-[#1f2025]/45">3 min read</span></p>
-                <h3 class="nr-card-title mt-2 text-[1.3rem] sm:text-[1.45rem] font-semibold tracking-[-0.022em] leading-[1.18] text-[#1f2025] group-hover:text-[#1f2025]/70 transition-colors">Inside the Attention Engine™: forecasting before you spend</h3>
-                <p class="nr-card-date mt-3 text-[13px] text-[#1f2025]/45"><time datetime="2026-11-12">12 November 2026</time></p>
+                <p class="nr-card-eyebrow flex items-baseline gap-3"><span class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#1f2025]/50">Product</span> <span class="text-[13px] text-[#1f2025]/50">3 min read</span></p>
+                <h3 class="nr-card-title mt-2 text-[1.3rem] sm:text-[1.45rem] font-semibold tracking-[-0.015em] leading-[1.25] text-[#1f2025] group-hover:text-[#1f2025]/70 transition-colors">Inside the Attention Engine™: forecasting before you spend</h3>
+                <p class="nr-card-date mt-3 text-[13px] text-[#1f2025]/50"><time datetime="2026-11-12">12 November 2026</time></p>
               </div>
             </a>
           </article>
@@ -279,31 +281,31 @@
       </div>
 
       <div id="nr-filtered" class="hidden mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10"></div>
-      <p id="nr-empty" class="hidden mt-10 text-[15px] text-[#1f2025]/55">No stories in this category yet.</p>
+      <p id="nr-empty" class="hidden mt-10 text-[15px] text-[#1f2025]/65">No stories in this category yet.</p>
     </div>
   </main>
 
-  <footer data-header-theme="light" class="bg-[#F5F5F7] py-12 px-4 sm:px-8 text-neutral-600 text-xs w-full relative z-20 mt-auto">
+  <footer data-header-theme="light" class="bg-[#F5F5F7] py-12 px-4 sm:px-8 text-[#1f2025]/65 text-xs w-full relative z-20 mt-auto">
     <div class="max-w-7xl mx-auto">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div class="flex flex-col items-start gap-3 ml-0 pl-0">
           <img src="logo-black.png" alt="Red Thread" class="h-8 w-auto object-contain block ml-0" loading="lazy" decoding="async" />
-          <p class="text-neutral-500">&copy; 2026 Red Thread Agency Ltd. All rights reserved.</p>
+          <p class="text-[#1f2025]/50">&copy; 2026 Red Thread Agency Ltd. All rights reserved.</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-6 text-neutral-600 pb-1">
-          <a href="about.html" class="text-neutral-600 hover:text-black transition-colors">About</a>
-          <a href="tech.html" class="text-neutral-600 hover:text-black transition-colors">Our Tech</a>
-          <a href="newsroom.html" class="text-neutral-600 hover:text-black transition-colors" aria-current="page">Newsroom</a>
-          <a href="privacy.html" class="text-neutral-600 hover:text-black transition-colors">Privacy policy</a>
-          <a href="terms.html" class="text-neutral-600 hover:text-black transition-colors">Terms of service</a>
+        <div class="flex flex-wrap items-center gap-6 text-[#1f2025]/65 pb-1">
+          <a href="about.html" class="text-[#1f2025]/65 hover:text-[#1f2025] transition-colors">About</a>
+          <a href="tech.html" class="text-[#1f2025]/65 hover:text-[#1f2025] transition-colors">Our Tech</a>
+          <a href="newsroom.html" class="text-[#1f2025]/65 hover:text-[#1f2025] transition-colors" aria-current="page">Newsroom</a>
+          <a href="privacy.html" class="text-[#1f2025]/65 hover:text-[#1f2025] transition-colors">Privacy policy</a>
+          <a href="terms.html" class="text-[#1f2025]/65 hover:text-[#1f2025] transition-colors">Terms of service</a>
           <div class="flex items-center gap-4">
             <a
               href="https://www.linkedin.com/company/redthreadagency"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Red Thread on LinkedIn"
-              class="text-neutral-600 hover:text-black transition-colors"
+              class="text-[#1f2025]/65 hover:text-[#1f2025] transition-colors"
             >
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
@@ -314,7 +316,7 @@
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Red Thread on Instagram"
-              class="text-neutral-600 hover:text-black transition-colors"
+              class="text-[#1f2025]/65 hover:text-[#1f2025] transition-colors"
             >
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
@@ -342,7 +344,7 @@
     function gridCard(src) {
       const a = src.querySelector('a');
       const out = document.createElement('article');
-      out.innerHTML = '<a class="group block"><div class="aspect-[16/10] rounded-[24px] overflow-hidden bg-[#F5F5F7] border border-black/[0.05]"></div><div class="pt-4"><p class="nr-card-eyebrow flex items-baseline gap-3"></p><h3 class="nr-card-title mt-2 text-[1.3rem] sm:text-[1.45rem] font-semibold tracking-[-0.022em] leading-[1.18] text-[#1f2025] group-hover:text-[#1f2025]/70 transition-colors"></h3><p class="nr-card-date mt-3 text-[13px] text-[#1f2025]/45"></p></div></a>';
+      out.innerHTML = '<a class="group block"><div class="aspect-[16/10] rounded-[24px] overflow-hidden bg-[#F5F5F7] border border-black/[0.05]"></div><div class="pt-4"><p class="nr-card-eyebrow flex items-baseline gap-3"></p><h3 class="nr-card-title mt-2 text-[1.3rem] sm:text-[1.45rem] font-semibold tracking-[-0.015em] leading-[1.25] text-[#1f2025] group-hover:text-[#1f2025]/70 transition-colors"></h3><p class="nr-card-date mt-3 text-[13px] text-[#1f2025]/50"></p></div></a>';
       out.querySelector('a').href = a.getAttribute('href');
       out.querySelector('.nr-card-eyebrow').innerHTML = src.querySelector('.nr-card-eyebrow').innerHTML;
       out.querySelector('.nr-card-title').textContent = src.querySelector('.nr-card-title').textContent.replace(/\s+/g, ' ').trim();
