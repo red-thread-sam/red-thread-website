@@ -290,10 +290,10 @@
 
     }
 
-    /* Reduced motion: no pinning; headline, then the finished screen, in normal flow */
+    /* Reduced motion: no pinning; headline, then the finished panel, in normal flow */
     #heroStage.hero-static { position: relative !important; height: auto !important; }
-    #heroStage.hero-static #heroText { position: relative; }
-    #heroStage.hero-static #heroLaptop { margin-bottom: 2rem; }
+    #heroStage.hero-static #heroText { position: relative; order: -1; }
+    #heroStage.hero-static #heroMedia { position: relative !important; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; border-radius: 28px; margin-bottom: 2rem; }
     #hero-runway .sticky {
 
       isolation: isolate;
@@ -992,7 +992,6 @@
     @keyframes howFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-1px); } }
     @keyframes howFlow { to { stroke-dashoffset:-22.1; } }
     @keyframes howPulse { 0%,100% { opacity:.55; } 50% { opacity:1; } }
-    @media (max-width: 767px) { #heroGlow { filter: blur(22px) saturate(1.3) !important; } }
     @media (prefers-reduced-motion: reduce) { #how-it-works .how-ring, #how-it-works .how-float, #how-it-works .how-flow, #how-it-works .how-pulse { animation:none; } }
 
     /* How it works — mobile: sticky stack so each step locks, then the next card reveals over it */
@@ -1028,8 +1027,7 @@
       }
       #how-it-works .how-copy h3 { font-size: clamp(1.75rem, 8vw, 2.35rem) !important; }
       #how-it-works .how-copy p { font-size: 0.98rem !important; }
-      /* Attention Engine phone: tighter crop, centred orb, hide outcome pills */
-      #attention-engine .ae-chips-row { display: none !important; }
+      /* Attention Engine phone: tighter crop, centred orb */
       #attention-engine .ae-view {
         -webkit-mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%);
         mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%);
@@ -1066,7 +1064,7 @@
       #how-it-works.how-h .how-dots button.is-on { width: 22px; background: rgba(255,255,255,.9); }
     }
 
-    /* Attention Engine: one 2D scene (fibre curves + comet pulses) feeding a WebGL glass lens; glass chips receive the output */
+    /* Attention Engine: one 2D scene (fibre curves + comet pulses) feeding a WebGL glass lens */
     #attention-engine .ae-view { position: relative; width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 94%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 94%, transparent 100%); }
     #attention-engine .ae-scene { position: absolute; top: 0; display: block; z-index: 10; }
     #attention-engine .ae-stage { position: absolute; left: 0; top: 0; width: 1400px; height: 440px; transform-origin: 0 0; pointer-events: none; z-index: 20; }
@@ -1079,21 +1077,12 @@
       -webkit-backdrop-filter: blur(26px) saturate(1.6); backdrop-filter: blur(26px) saturate(1.6);
       box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 12px 14px 30px -10px rgba(255,255,255,.2), inset -20px -26px 44px -12px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.3); }
     #attention-engine.ae-nogl .ae-orb-fb { display: block; }
+    #attention-engine .ae-orb-fb { overflow: hidden; }
+    #attention-engine .ae-orb-fb::before { content: ""; position: absolute; inset: 16%; border-radius: 50%; filter: blur(18px); mix-blend-mode: screen; opacity: .85; animation: ae-aurora 16s linear infinite;
+      background: radial-gradient(circle at 32% 38%, rgba(255,40,118,.55), transparent 55%), radial-gradient(circle at 68% 62%, rgba(92,104,240,.6), transparent 55%), radial-gradient(circle at 55% 30%, rgba(172,66,244,.55), transparent 60%), radial-gradient(circle at 40% 70%, rgba(226,34,166,.45), transparent 60%); }
+    @keyframes ae-aurora { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { #attention-engine .ae-orb-fb::before { animation: none; } }
     #attention-engine.ae-nogl .ae-orb-gl { display: none; }
-    #attention-engine .ae-chips { position: absolute; left: 1108px; top: 122px; width: 190px; display: flex; flex-direction: column; gap: 20px; opacity: var(--ae-in, 1); transform: translateX(calc((1 - var(--ae-in, 1)) * 16px)); }
-    #attention-engine .ae-chip { --hit: 0; --rgb: 176,176,255; position: relative; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 18px 0 11px; border-radius: 16px; font-size: 15px; font-weight: 500; letter-spacing: -.01em; color: rgba(255,255,255,calc(.78 + var(--hit) * .22));
-      /* Dark glass: smoked, barely-there fill, hairline light edge, inset top highlight; brightens and glows when a signal lands */
-      background: linear-gradient(180deg, rgba(255,255,255,calc(.09 + var(--hit) * .08)), rgba(255,255,255,calc(.035 + var(--hit) * .05))), rgba(20,21,27,.55); border: 1px solid rgba(var(--rgb),calc(.3 + var(--hit) * .55));
-      box-shadow: inset 0 1px 0 rgba(var(--rgb),calc(.22 + var(--hit) * .3)), inset 0 -10px 18px -14px rgba(0,0,0,.6), 0 14px 30px -14px rgba(0,0,0,.75), 0 0 calc(var(--hit) * 34px) rgba(var(--rgb),calc(var(--hit) * .4));
-      -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); }
-    #attention-engine .ae-chip::before { content: ""; position: absolute; left: -4px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #2a2b33; border: 1px solid rgba(var(--rgb),calc(.45 + var(--hit) * .55)); box-shadow: 0 0 calc(4px + var(--hit) * 14px) rgba(var(--rgb),calc(.35 + var(--hit) * .6)); }
-    #attention-engine .ae-chips-row .ae-chip::before { display: none; }
-    #attention-engine .ae-chip i { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgba(var(--rgb),calc(.1 + var(--hit) * .14)); box-shadow: inset 0 0 0 1px rgba(var(--rgb),calc(.3 + var(--hit) * .4)), inset 0 1px 0 rgba(255,255,255,.14); font-size: 17px; color: rgb(var(--rgb)); filter: brightness(calc(1 + var(--hit) * .25)); }
-    #attention-engine .ae-chips-row { display: flex; justify-content: center; padding: 0 16px; }
-    #attention-engine .ae-chips-row .ae-chips { position: static; width: auto; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 4px; transform: none; }
-    #attention-engine .ae-chips-row .ae-chip { height: 40px; padding: 0 11px 0 6px; font-size: 13px; border-radius: 13px; gap: 6px; }
-    #attention-engine .ae-chips-row .ae-chip i { width: 26px; height: 26px; font-size: 15px; }
-    @media (max-width: 639px) { #attention-engine .ae-chips-row .ae-chip { height: 34px; padding: 0 10px 0 5px; font-size: 12px; border-radius: 12px; gap: 5px; } #attention-engine .ae-chips-row .ae-chip i { width: 22px; height: 22px; font-size: 13px; } #attention-engine .ae-chips-row .ae-chips { margin-top: 0; } }
   </style>
 
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -1152,7 +1141,14 @@
         <canvas id="hero-network" class="absolute inset-0 w-full h-full"></canvas>
       </div>
 
-    <!-- Intro: headline dead-centre in the first viewport; it shrinks and fades as the screen rises into shot -->
+      <!-- Showreel: starts full-width, peeking up from the bottom of the first screen, rises into the sky and crops into a rounded panel as you scroll (see initHeroShowreel) -->
+      <div id="heroMedia" class="absolute z-[5] overflow-hidden bg-neutral-950" style="left:calc(50% - 50vw);top:83svh;width:100vw;height:56.25vw">
+        <video id="hero-video" autoplay loop muted playsinline preload="auto" poster="Content/Hero/showreel-poster.webp" data-inline-media class="w-full h-full object-cover">
+          <source src="Content/Hero/showreel.mp4" type="video/mp4">
+        </video>
+      </div>
+
+    <!-- Intro: headline dead-centre in the first viewport; it shrinks and fades as the showreel rises into shot -->
     <div id="heroText" class="absolute inset-x-0 top-0 z-10 h-[100svh] flex flex-col items-center justify-center pointer-events-none">
     <div id="heroTextInner" class="flex flex-col items-center will-change-transform pb-[4svh]">
     <h1 class="text-5xl md:text-[72px] font-semibold tracking-[-0.03em] leading-[1.05]" style="color:var(--hero-h1,#fff)">
@@ -1162,31 +1158,6 @@
       Global Creator marketing agency powered by creator instinct.
     </h2>
     </div>
-    </div>
-
-    <!-- Showreel: a star at the horizon stretches into a line of light, then opens into the screen (scroll-driven; see initHeroLaptopScale) -->
-    <div id="heroLaptop" class="relative w-full max-w-5xl mx-auto aspect-[16/9] z-20 shrink-0 will-change-transform" style="transform-origin:50% 0;transform:perspective(1400px) rotateX(55deg) scale(0.72);">
-
-      <!-- Ambient light: a tiny copy of the video, blown up and blurred, so the dawn looks lit by the footage -->
-      <canvas id="heroGlow" width="32" height="18" aria-hidden="true" class="absolute pointer-events-none" style="left:-8%;top:-6%;width:116%;height:116%;filter:blur(56px) saturate(1.3);opacity:0"></canvas>
-
-      <!-- The screen: clipped by script from a point, to a line, to the full rounded panel -->
-      <div id="heroScreen" class="absolute inset-0 overflow-hidden bg-neutral-950" style="clip-path:inset(50% 50% 50% 50%);-webkit-clip-path:inset(50% 50% 50% 50%)">
-        <video id="hero-video" autoplay loop muted playsinline preload="auto" poster="Content/Hero/showreel-poster.webp" data-inline-media class="w-full h-full object-cover">
-          <source src="Content/Hero/showreel.mp4" type="video/mp4">
-        </video>
-      </div>
-
-      <!-- Edge: hairline rim, top-edge highlight and a soft shadow that follows the opening -->
-      <div id="heroFrame" class="absolute pointer-events-none opacity-0" aria-hidden="true" style="inset:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.30),0 0 0 1px rgba(10,12,30,.07),0 36px 72px -26px rgba(8,10,34,.42),0 14px 28px -14px rgba(8,10,34,.22)"></div>
-
-      <!-- The star and its anamorphic streak -->
-      <div id="heroFlare" class="absolute left-1/2 top-1/2 w-0 h-0 pointer-events-none opacity-0" aria-hidden="true">
-        <div id="heroFlareBlue" class="absolute left-0 top-0" style="width:0;height:22px;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,rgba(120,150,255,.55) 50%,transparent);filter:blur(9px)"></div>
-        <div id="heroFlareLine" class="absolute left-0 top-0" style="width:0;height:2px;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.95) 50%,transparent)"></div>
-        <div id="heroFlareCore" class="absolute left-0 top-0 rounded-full" style="width:12px;height:12px;transform:translate(-50%,-50%);background:#fff;box-shadow:0 0 18px 6px rgba(200,214,255,.75),0 0 60px 18px rgba(150,172,255,.35)"></div>
-      </div>
-
     </div>
 
     </div>
@@ -1674,21 +1645,15 @@
       <p class="text-[clamp(1.125rem,1.4vw,1.5rem)] font-normal tracking-[-0.015em] leading-[1.3] text-white/60 mt-4 max-w-2xl mx-auto [text-wrap:balance]">How we take a campaign from initial audience mapping through to launch, measurement, and ongoing refinement.</p>
     </div>
 
-    <!-- ATTENTION ENGINE visual: scattered signal in, ordered attention out (Seen / Considered / Chosen) -->
-    <div id="attention-engine" class="relative w-full max-w-[1400px] mx-auto mb-6" role="img" aria-label="Diagram: scattered, unrefined cultural signals flow into the Attention Engine, and ordered streams of focused attention flow out as Seen, Considered and Chosen.">
+    <!-- ATTENTION ENGINE visual: scattered signal in, three focused strands of attention out -->
+    <div id="attention-engine" class="relative w-full max-w-[1400px] mx-auto mb-6" role="img" aria-label="Diagram: scattered, unrefined cultural signals flow into the Attention Engine, and three focused strands of attention flow out.">
       <div class="ae-view" aria-hidden="true">
         <canvas class="ae-scene"></canvas>
         <div class="ae-stage">
           <div class="ae-orb-fb"></div>
           <canvas id="attention-engine-3d" class="ae-orb-gl absolute z-20"></canvas>
-          <div class="ae-chips">
-            <div class="ae-chip" style="--rgb:104,156,255"><i class="ph-light ph-eye" aria-hidden="true"></i><span>Seen</span></div>
-            <div class="ae-chip" style="--rgb:255,200,100"><i class="ph-light ph-bookmark-simple" aria-hidden="true"></i><span>Considered</span></div>
-            <div class="ae-chip" style="--rgb:255,104,134"><i class="ph-light ph-check-circle" aria-hidden="true"></i><span>Chosen</span></div>
-          </div>
         </div>
       </div>
-      <div class="ae-chips-row" aria-hidden="true"></div>
     </div>
 
     <div class="max-w-[1472px] mx-auto px-4 mb-20 md:mb-28 text-center">
@@ -2039,6 +2004,34 @@
   <!-- 05.5 CREATOR THEATRE -->
 
 <section id="creators-section" data-theme="light" data-header-theme="light" class="pt-24 sm:pt-32 pb-12 sm:pb-16 bg-white text-[#1f2025] relative overflow-x-hidden z-30">
+  <div class="creators-arcs absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+    <svg class="hidden sm:block absolute inset-0 w-full h-full" width="100%" height="100%" focusable="false">
+      <defs>
+        <radialGradient id="rt-arc-fill" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.82" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.1"/></radialGradient>
+        <linearGradient id="rt-arc-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.9" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.995" stop-color="#ffffff"/></linearGradient>
+      </defs>
+      <ellipse cx="50%" cy="59%" rx="130%" ry="55%" fill="url(#rt-arc-fill)" stroke="#000000" stroke-opacity="0.05" stroke-width="1" opacity="0.2"/>
+      <ellipse cx="50%" cy="74%" rx="130%" ry="55%" fill="url(#rt-arc-fill)" stroke="#000000" stroke-opacity="0.05" stroke-width="1" opacity="0.4"/>
+      <ellipse cx="50%" cy="91%" rx="130%" ry="55%" fill="url(#rt-arc-fill)" stroke="#000000" stroke-opacity="0.05" stroke-width="1" opacity="0.55"/>
+      <ellipse cx="50%" cy="108%" rx="125%" ry="52%" fill="url(#rt-arc-fill)" stroke="#000000" stroke-opacity="0.05" stroke-width="1" opacity="0.7"/>
+      <ellipse cx="50%" cy="124%" rx="110%" ry="48%" fill="url(#rt-arc-fill)" stroke="#000000" stroke-opacity="0.05" stroke-width="1" opacity="0.85"/>
+      <ellipse cx="50%" cy="136%" rx="85%" ry="45%" fill="url(#rt-arc-fill)" stroke="#000000" stroke-opacity="0.05" stroke-width="1" opacity="1"/>
+      <rect width="100%" height="100%" fill="url(#rt-arc-fade)"/>
+    </svg>
+    <svg class="sm:hidden absolute inset-0 w-full h-full" width="100%" height="100%" focusable="false">
+      <defs>
+        <radialGradient id="rt-arc-fill-m" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.82" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.1"/></radialGradient>
+        <linearGradient id="rt-arc-fade-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0.9" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.995" stop-color="#ffffff"/></linearGradient>
+      </defs>
+      <ellipse cx="50%" cy="39%" rx="120%" ry="35%" fill="url(#rt-arc-fill-m)" stroke="#000000" stroke-opacity="0.05" stroke-width="1" opacity="0.2"/>
+      <ellipse cx="50%" cy="53%" rx="120%" ry="35%" fill="url(#rt-arc-fill-m)" stroke="#000000" stroke-opacity="0.05" stroke-width="1" opacity="0.4"/>
+      <ellipse cx="50%" cy="67%" rx="120%" ry="35%" fill="url(#rt-arc-fill-m)" stroke="#000000" stroke-opacity="0.05" stroke-width="1" opacity="0.55"/>
+      <ellipse cx="50%" cy="84%" rx="115%" ry="34%" fill="url(#rt-arc-fill-m)" stroke="#000000" stroke-opacity="0.05" stroke-width="1" opacity="0.7"/>
+      <ellipse cx="50%" cy="104%" rx="105%" ry="32%" fill="url(#rt-arc-fill-m)" stroke="#000000" stroke-opacity="0.05" stroke-width="1" opacity="0.85"/>
+      <ellipse cx="50%" cy="121%" rx="95%" ry="30%" fill="url(#rt-arc-fill-m)" stroke="#000000" stroke-opacity="0.05" stroke-width="1" opacity="1"/>
+      <rect width="100%" height="100%" fill="url(#rt-arc-fade-m)"/>
+    </svg>
+  </div>
   <div class="max-w-4xl mx-auto px-4 sm:px-8 text-center mb-12 sm:mb-16 relative z-10">
     <h2 class="text-[clamp(2.5rem,5vw,4rem)] font-semibold tracking-[-0.03em] leading-[1.04] text-[#1f2025]">
       <span class="block">Whoever they are.</span><span class="block">Wherever they are.</span>
@@ -2494,9 +2487,6 @@
       const sceneCv = el.querySelector('.ae-scene');
       const stage = el.querySelector('.ae-stage');
       const glCv = el.querySelector('.ae-orb-gl');
-      const chipsWrap = el.querySelector('.ae-chips');
-      const chipsRow = el.querySelector('.ae-chips-row');
-      const chipEls = Array.from(el.querySelectorAll('.ae-chip'));
       const ctx = sceneCv.getContext('2d');
       if (!ctx) return;
 
@@ -2540,7 +2530,7 @@
       }
 
       /* ---------- input beam: a funnel of fine, slightly tangled strands (raw signal) narrowing to a focus inside the glass ---------- */
-      const X0 = -40, XF = CX + 12, SEG = 24;
+      const X0 = -40, XF = CX + 12, SEG = 24, RIM_IN = CX - R, RIM_OUT = CX + R;
       const hIn = (x) => 5 + 150 * Math.pow(1 - clamp((x - X0) / (XF - X0), 0, 1), 1.85);
       const NIN = 34, strands = [];
       for (let i = 0; i < NIN; i++) {
@@ -2555,31 +2545,57 @@
       const inPulses = [];
       for (let i = 0; i < 9; i++) { const period = 3.4 + ((i * 37) % 5) * .6; inPulses.push({ st: strands[(i * 7 + 3) % NIN], period, off: (i * 2.9) % period, dur: 2.5, arr: false }); }
 
-      /* ---------- output beams: the glass splits the light into three wavelengths, one per chip ---------- */
-      const CHAN = [[104, 156, 255], [255, 200, 100], [255, 104, 134]];   /* Seen: blue, Considered: amber, Chosen: coral */
+      /* ---------- signal glyphs: a few incoming specks briefly resolve into what they are (a view, a like, a comment, a sound), then dissolve into the bundle.
+         Answer marks: where each outgoing strand ebbs away it leaves a crisp mark for a moment (seen, considered, chosen). ---------- */
+      const P2 = (d) => (typeof Path2D === 'function' ? new Path2D(d) : null);
+      const GLYPHS = [
+        P2('M9.5 7.2 L17 12 L9.5 16.8 Z'),
+        P2('M12 18 C5.5 13.6 5.4 8.4 8.6 7.4 C10.3 6.9 11.4 8 12 9.1 C12.6 8 13.7 6.9 15.4 7.4 C18.6 8.4 18.5 13.6 12 18 Z'),
+        P2('M7 7 H17 A2 2 0 0 1 19 9 V14 A2 2 0 0 1 17 16 H11 L8 18.6 V16 H7 A2 2 0 0 1 5 14 V9 A2 2 0 0 1 7 7 Z'),
+        P2('M6 10.5 V13.5 M9 8.5 V15.5 M12 6.5 V17.5 M15 9 V15 M18 10.8 V13.2')
+      ];
+      const MARKS = [
+        P2('M6.5 12.5 L10.5 16.5 L17.5 8.5'),
+        P2('M5.5 16.5 L10 12 L13 14.5 L18.5 8.5 M14.8 8.5 H18.5 V12.2'),
+        P2('M12 6.5 A5.5 5.5 0 1 1 11.99 6.5 Z M12 11.2 A0.8 0.8 0 1 1 11.99 11.2 Z')
+      ];
+      const GLYPH_RUN = 110, MARK_S = .5, MARK_LIFE = 2.2;
+      const glyphs = [], marks = [];
+      let nextGlyph = 1.2, viewX0 = 0;
+      function spawnGlyph(u) {
+        if (!GLYPHS[0]) return;
+        const near = strands.filter((st) => st.z > 0), st = near[(Math.random() * near.length) | 0];
+        const xa = Math.max(viewX0 + 30, 30), xb = RIM_IN - 60 - GLYPH_RUN, dur = 2.4 + Math.random() * .8;
+        glyphs.push({ st, g: (Math.random() * GLYPHS.length) | 0, x0: xa + Math.random() * Math.max(0, xb - xa), t0: T - (u || 0) * dur, dur });
+      }
+
+      /* ---------- output beams: the glass gathers the light into three strands that fan out and ebb away, mirroring the input ---------- */
+      const OUT_COL = [214, 224, 255], CHAN = [OUT_COL, OUT_COL, OUT_COL];
+      const hwAt = (s) => 1.5 + 12 * smooth(.05, 1, s);   /* each strand leaves the focus as a point and softens as it travels */
+      const fadeAt = (s) => 1 - smooth(.55, 1, s);
       const OUTN = 44;
       let outputs = [], outEnd = 0;
-      function buildOutputs(endX, converge) {
+      function buildOutputs(endX) {
         outEnd = endX;
         outputs = [];
-        const XS = CX - 10;
+        const XS = RIM_OUT - 14, spread = 96 * (endX - XS) / (W + 40 - XS);
         for (let chip = 0; chip < 3; chip++) {
           const poly = [];
           for (let j = 0; j <= 140; j++) {
             const u = j / 140;
-            let yy = CY + (chip - 1) * (converge ? 72 : 62) * smooth(0, .5, u);   /* the three colours part company just outside the glass */
+            let yy = CY + (chip - 1) * spread * Math.pow(smooth(0, 1, u), .8);   /* the strands part company outside the glass and keep fanning */
             yy += 9 * Math.sin(2 * Math.PI * u) * Math.pow(Math.sin(Math.PI * u), 2);   /* one shared, gentle S-bend */
             poly.push([XS + (endX - XS) * u, yy]);
           }
           const lut = buildLut(poly), xs = new Float32Array(OUTN), ys = new Float32Array(OUTN), hw = new Float32Array(OUTN);
           for (let i = 0; i < OUTN; i++) {
             const sN = i / (OUTN - 1), p = pt(lut, sN);
-            xs[i] = p[0]; ys[i] = p[1]; hw[i] = 2.5 + 17.5 * Math.pow(1 - smooth(0, .8, sN), 1.4) * (.04 + .96 * smooth(0, .3, sN));   /* each beam starts as a point at the focus, then opens out */
+            xs[i] = p[0]; ys[i] = p[1]; hw[i] = hwAt(sN);
           }
           const col = CHAN[chip], mx = (k) => `${col.map((c) => Math.round(c + (255 - c) * k)).join(',')}`;
           const gH = ctx.createLinearGradient(xs[0], 0, xs[OUTN - 1], 0), gB = ctx.createLinearGradient(xs[0], 0, xs[OUTN - 1], 0);
-          [[0, '255,255,255', 0], [.3, mx(.7), .05], [.5, mx(.2), .08], [1, mx(0), .12]].forEach((c) => gH.addColorStop(c[0], `rgba(${c[1]},${c[2]})`));
-          [[0, '255,255,255', 0], [.32, mx(.8), .1], [.5, mx(.35), .14], [1, mx(0), .24]].forEach((c) => gB.addColorStop(c[0], `rgba(${c[1]},${c[2]})`));
+          [[0, '255,255,255', .02], [.08, mx(.6), .07], [.5, mx(.2), .045], [1, mx(0), 0]].forEach((c) => gH.addColorStop(c[0], `rgba(${c[1]},${c[2]})`));
+          [[0, '255,255,255', .06], [.06, mx(.7), .16], [.5, mx(.3), .08], [1, mx(0), 0]].forEach((c) => gB.addColorStop(c[0], `rgba(${c[1]},${c[2]})`));
           outputs.push({ chip, lut, xs, ys, hw, col, gH, gB });
         }
       }
@@ -2607,12 +2623,12 @@
         ctx.fillStyle = g1; ctx.fillRect(-360, -360, 720, 720); ctx.restore();
       }
       /* drifting motes at three depths: far = tiny and crisp, near = large, out-of-focus bokeh. They give the volume parallax and scale */
-      const MOTES = Array.from({ length: 30 }, (_, i) => ({ x0: (i * 223) % 1500, y0: 70 + ((i * 97) % 300), z: i % 3, sp: 5 + (i % 3) * 6 + (i % 4), ph: i * 1.9 }));
+      const MOTES = Array.from({ length: 18 }, (_, i) => ({ x0: (i * 223) % 1500, y0: 70 + ((i * 97) % 300), z: i % 3, sp: 5 + (i % 3) * 6 + (i % 4), ph: i * 1.9 }));
       function drawMotes(a) {
         for (const m of MOTES) {
           const x = ((m.x0 + T * m.sp * (.6 + m.z * .5)) % 1500) - 50, y = m.y0 + 9 * Math.sin(T * .3 + m.ph) + tiltY * (m.z - 1) * 10;
           const near = Math.exp(-Math.pow((y - CY) / 150, 2)), tw = .6 + .4 * Math.sin(T * .9 + m.ph * 2);
-          const r = [1.8, 3.2, 10][m.z], al = [.4, .3, .075][m.z] * near * tw * a * smooth(-30, 200, x) * (1 - smooth(1000, 1380, x));
+          const r = [1.8, 3.2, 10][m.z], al = [.32, .24, .05][m.z] * near * tw * a * smooth(-30, 200, x) * (1 - smooth(1000, 1380, x));
           if (al > .004) glow(glowWhite, x, y, r, al);
         }
       }
@@ -2625,7 +2641,7 @@
         for (let x = XF; x >= X0; x -= SEG) ctx.lineTo(x, CY + hIn(x));
         ctx.closePath();
         const gb = ctx.createLinearGradient(X0, 0, XF, 0);
-        gb.addColorStop(0, 'rgba(170,190,255,0)'); gb.addColorStop(.5, 'rgba(180,198,255,.04)'); gb.addColorStop(.7, 'rgba(235,240,255,.085)'); gb.addColorStop(.9, 'rgba(235,240,255,0)');
+        gb.addColorStop(0, 'rgba(170,190,255,0)'); gb.addColorStop(.5, 'rgba(180,198,255,.04)'); gb.addColorStop(.7, 'rgba(235,240,255,.085)'); gb.addColorStop(.8, 'rgba(235,240,255,0)');
         ctx.fillStyle = gb; ctx.globalAlpha = a; ctx.fill(); ctx.globalAlpha = 1;
         /* strands, far to near. Each is ONE path with a gradient stroke (brightness varies along it), so there are no segment joints to show as ticks */
         ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
@@ -2637,7 +2653,7 @@
             for (let i = 0; i <= 16; i++) {
               const xm = X0 + (XF - X0) * i / 16;
               const sh = Math.sin(xm * .0125 - T * st.sp * 1.1 + st.ph), env = smooth(X0, X0 + 280, xm) * (1 - smooth(front - 140, front, xm));
-              const al = zz.a * (.28 + .72 * sh * sh) * env * cen * (1 + .7 * smooth(300, 500, xm)) * Math.pow(1 - smooth(XF - 140, XF + 6, xm), 1.5);   /* long, soft taper: nothing ends in a line */
+              const al = zz.a * (.28 + .72 * sh * sh) * env * cen * (1 + .7 * smooth(300, 500, xm)) * Math.pow(1 - smooth(RIM_IN - 70, RIM_IN + 14, xm), 1.5);   /* long, soft taper into the glass's edge: nothing ends in a line */
               g.addColorStop(i / 16, `rgba(${zz.c},${Math.min(al, .9).toFixed(3)})`);
             }
             ctx.strokeStyle = g; ctx.lineWidth = zz.w; ctx.beginPath();
@@ -2645,9 +2661,41 @@
             ctx.stroke();
           }
         }
-        /* where it all gathers: a soft focus, refracted by the glass */
-        const fg = .1 * a + .22 * pulseS * a;
-        glow(glowWhite, CX, CY, 160, fg); glow(glowWhite, CX, CY, 60, fg * 1.3);
+        /* where the bundle meets the glass: a soft point of entry */
+        glow(glowWhite, RIM_IN + 4, CY, 44, a * (.07 + .16 * pulseS));
+      }
+      function drawGlyphs(a) {
+        const sz = Math.max(22, 15 / s);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        for (let i = glyphs.length - 1; i >= 0; i--) {
+          const gl = glyphs[i], u = (T - gl.t0) / gl.dur;
+          if (u >= 1) { glyphs.splice(i, 1); continue; }
+          const x = gl.x0 + GLYPH_RUN * (u * u * .6 + u * .4), y = strandY(gl.st, x);
+          const vis = smooth(0, .3, u) * (1 - smooth(.6, .9, u)) * a;
+          glow(glowWhite, x, y, sz * .9, (.05 * vis + .45 * smooth(.6, .78, u) * (1 - smooth(.78, 1, u))) * a);   /* the shape collapses into a point of light */
+          if (vis < .01) continue;
+          const sc = sz / 24 * (1.2 - .2 * smooth(0, .35, u) - .4 * smooth(.6, 1, u));
+          ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.translate(-12, -12);
+          ctx.lineWidth = 1.2 / (sc * s); ctx.strokeStyle = `rgba(236,240,255,${(.62 * vis).toFixed(3)})`;
+          ctx.stroke(GLYPHS[gl.g]);
+          ctx.restore();
+        }
+      }
+      function drawMarks(a) {
+        const sz = Math.max(19, 13 / s);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        for (let i = marks.length - 1; i >= 0; i--) {
+          const m = marks[i], u = (T - m.t0) / MARK_LIFE;
+          if (u >= 1) { marks.splice(i, 1); continue; }
+          const p = pt(outputs[m.chip].lut, MARK_S), x = p[0] + 10 * u, y = p[1] + (m.chip === 2 ? 1 : -1) * sz * 1.05;
+          const vis = smooth(0, .1, u) * (1 - smooth(.6, 1, u)) * a, sc = sz / 24;
+          glow(glowWhite, x, y, sz * 1.1, .1 * vis * (m.big ? 1.6 : 1));
+          ctx.save(); ctx.translate(x - sz / 2, y - sz / 2); ctx.scale(sc, sc);
+          ctx.setLineDash([64 * smooth(0, .28, u), 200]);
+          ctx.lineWidth = 1.3 / (sc * s); ctx.strokeStyle = `rgba(242,244,255,${Math.min(.9, .72 * vis * (m.big ? 1.25 : 1)).toFixed(3)})`;
+          ctx.stroke(MARKS[m.chip]);
+          ctx.restore();
+        }
       }
       function drawBeam(o, a, hot) {
         const n = OUTN, xs = o.xs, ys = o.ys, hw = o.hw, col = o.col;
@@ -2665,7 +2713,7 @@
           const v = (k - 2.5) / 2.6 * .86 + .06 * Math.sin(k * 3.1), g = ctx.createLinearGradient(xs[0], 0, xs[n - 1], 0);
           for (let i = 0; i <= 14; i++) {
             const sN = i / 14, sh = Math.sin(sN * 24 - T * (1.2 + k * .17) + k * 1.9);
-            const al = .22 * (.35 + .65 * sh * sh) * a * smooth(0, .4, sN) * (1 + .9 * hot);
+            const al = .26 * (.35 + .65 * sh * sh) * a * smooth(0, .12, sN) * fadeAt(sN) * (1 + .9 * hot);
             g.addColorStop(sN, `rgba(${mix(col, .55 * (1 - smooth(0, .5, sN)) + .12)},${al.toFixed(3)})`);
           }
           ctx.strokeStyle = g; ctx.beginPath();
@@ -2676,26 +2724,33 @@
         ctx.lineWidth = 1.1; ctx.beginPath();
         for (let i = 0; i < n; i++) i ? ctx.lineTo(xs[i], ys[i]) : ctx.moveTo(xs[i], ys[i]);
         const gc = ctx.createLinearGradient(xs[0], 0, xs[n - 1], 0);
-        gc.addColorStop(0, 'rgba(255,255,255,0)'); gc.addColorStop(.3, `rgba(${mix(col, .75)},${(.3 * a).toFixed(3)})`); gc.addColorStop(1, `rgba(${mix(col, .35)},${Math.min(.7 * a * (1 + .5 * hot), .9).toFixed(3)})`);
+        gc.addColorStop(0, 'rgba(255,255,255,0)'); gc.addColorStop(.04, `rgba(${mix(col, .75)},${Math.min(.6 * a * (1 + .5 * hot), .9).toFixed(3)})`); gc.addColorStop(.5, `rgba(${mix(col, .4)},${(.3 * a).toFixed(3)})`); gc.addColorStop(1, `rgba(${mix(col, .3)},0)`);
         ctx.strokeStyle = gc; ctx.stroke();
       }
 
       /* ---------- state ---------- */
-      let reveal = reduced ? 1 : 0, pulse = reduced ? .25 : 0, pulseS = reduced ? .25 : 0, charge = 0, wave = 0, lastWave = -9;
+      let reveal = reduced ? 1 : 0, pulse = reduced ? .3 : 0, pulseS = reduced ? .3 : 0, charge = 0, wave = 0, lastWave = -9, think = reduced ? .5 : 0, spin = reduced ? 2.2 : 0;
+      /* rhythm: each wave needs a different amount of signal and a different pause, and every few waves a bigger insight lands */
+      let need = 3, gapMin = 2.6, gapMax = 5.5, bigIn = 4, flare = 0;
       let tx = 0, ty = 0, tiltX = 0, tiltY = 0;
-      const chipHit = [0, 0, 0], chipShown = [-1, -1, -1];
+      const chipHit = [0, 0, 0];
       const outPulses = [];
       function fireWave() {
-        wave++; lastWave = T; charge = 0; pulse += .55;
+        wave++; lastWave = T; charge = 0;
+        const big = --bigIn <= 0;
+        if (big) { bigIn = 4 + ((Math.random() * 3) | 0); flare = 1; for (let c = 0; c < 3; c++) chipHit[c] = 1; }
+        pulse += big ? 1.1 : .55;
         for (let chip = 0; chip < 3; chip++) {
-          if (chip === 0 || (chip === 1 && wave % 3 !== 0) || (chip === 2 && wave % 2 === 0)) outPulses.push({ chip, t0: T + chip * .07, dur: 1.25 });
+          outPulses.push({ chip, t0: T + .35 + chip * (big ? .1 : .16), dur: big ? 1.7 : 1.5, big });   /* a beat after the core peaks, the answer leaves top to bottom */
         }
+        need = 2 + ((Math.random() * 3) | 0); gapMin = 2.6 + Math.random() * 2.2; gapMax = gapMin + 2.5 + Math.random() * 2;
       }
 
-      /* ---------- layout (desktop: full stage + chips; narrower: cropped stage, chips drop below) ---------- */
+      /* ---------- layout (desktop: full stage; narrower: cropped stage) ---------- */
       let s = 1, dpr = 1, mode = '', glw = 0, three = null;
       const texCv = document.createElement('canvas'); texCv.width = texCv.height = 256;   /* 2D scene copy (the glass's backdrop); resized to glw 1:1 */
       const texCtx = texCv.getContext('2d');
+      const AURORA = ['255,40,118', '226,34,166', '172,66,244', '92,104,240'];
       function layout() {
         const w = Math.max(280, el.clientWidth);
         let x0, vw, m, yOff = 0, viewH;
@@ -2703,33 +2758,47 @@
         else if (w >= 640) { m = 'row'; x0 = 150; vw = 1100; s = w / vw; viewH = H; }
         else {
           /* phones: tight window centred on the glass, slightly taller scale, hide the outcome pills */
-          m = 'phone'; vw = 680; x0 = CX - vw / 2; s = w / vw; viewH = 340; yOff = (H - viewH) / 2;   /* wide window = smaller glass (~170px on a 390 phone), orb dead-centre, beams run off both sides */
+          m = 'phone'; vw = 860; x0 = CX - vw / 2; s = w / vw; viewH = 340; yOff = (H - viewH) / 2;   /* wide window = smaller glass (~135px on a 390 phone), orb dead-centre, beams run off both sides */
         }
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dpr = Math.min(window.devicePixelRatio || 1, lowPower ? 1.5 : 2);
+        viewX0 = x0;
         if (m !== mode) {
           mode = m;
-          buildOutputs(m === 'stage' ? 1108 : 1400, m === 'stage');
-          if (m === 'phone') {
-            chipsWrap.style.display = 'none';
-            if (chipsRow) chipsRow.style.display = 'none';
-          } else {
-            chipsWrap.style.display = '';
-            if (chipsRow) chipsRow.style.display = '';
-            (m === 'stage' ? stage : chipsRow).appendChild(chipsWrap);
-          }
+          buildOutputs(x0 + vw + 40);
         }
         view.style.height = (viewH * s) + 'px';
         sceneCv.style.width = (W * s) + 'px'; sceneCv.style.height = (H * s) + 'px'; sceneCv.style.left = (-x0 * s) + 'px'; sceneCv.style.top = (-yOff * s) + 'px';
         sceneCv.width = Math.round(W * s * dpr); sceneCv.height = Math.round(H * s * dpr);
         stage.style.transform = 'translate(' + (-x0 * s) + 'px,' + (-yOff * s) + 'px) scale(' + s + ')';
-        glw = Math.min(1280, Math.round(REGION * s * dpr));
+        glw = Math.min(lowPower ? 720 : 1280, Math.round(REGION * s * dpr));
         if (three) three.resize(glw);
       }
 
       /* ---------- Three.js liquid-glass sphere ----------
          World units: the sphere has radius 1.5, so thickness: 2.0 reads as a thick glass drop. The 2D scene is fed in as a backdrop plane
          (transmission can only refract what is inside the Three.js scene), and the CSS mask on the canvas hides that plane outside the sphere. */
-      const SPH = 6, WOBBLE = .035, LS = SPH / 1.5;   /* LS rescales positions/light power so the look matches a 1.5 unit sphere */
+      const SPH = 6, WOBBLE = .0175, LS = SPH / 1.5;   /* LS rescales positions/light power so the look matches a 1.5 unit sphere */
+      /* the core: a domain-warped noise field in the brand ribbon palette, drawn additively inside the glass. Densest where it faces the camera, so it reads as a volume */
+      const CORE_VS = 'varying vec3 vP; varying vec3 vN; varying vec3 vV; void main() { vP = position; vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }';
+      const CORE_FS = `uniform float uT; uniform float uI; varying vec3 vP; varying vec3 vN; varying vec3 vV;
+        float hh(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+        float n3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(mix(hh(i), hh(i + vec3(1, 0, 0)), f.x), mix(hh(i + vec3(0, 1, 0)), hh(i + vec3(1, 1, 0)), f.x), f.y),
+                     mix(mix(hh(i + vec3(0, 0, 1)), hh(i + vec3(1, 0, 1)), f.x), mix(hh(i + vec3(0, 1, 1)), hh(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
+        float fbm(vec3 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * n3(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= 0.5; } return s; }
+        void main() {
+          vec3 p = normalize(vP);
+          float facing = clamp(dot(normalize(vN), normalize(vV)), 0.0, 1.0), body = pow(facing, 1.7);
+          vec3 q = p * 1.6 + vec3(0.0, 0.0, uT * 0.12);
+          float w = fbm(q + 1.5 * fbm(q * 1.3 + vec3(uT * 0.08)));
+          float k = clamp(w * 1.5 - 0.25, 0.0, 1.0) * 3.0;
+          vec3 c1 = vec3(1.0, 0.157, 0.463), c2 = vec3(0.886, 0.133, 0.651), c3 = vec3(0.675, 0.259, 0.957), c4 = vec3(0.361, 0.408, 0.941);
+          vec3 col = k < 1.0 ? mix(c4, c3, k) : (k < 2.0 ? mix(c3, c2, k - 1.0) : mix(c2, c1, k - 2.0));
+          float fil = smoothstep(0.45, 0.75, w);
+          vec3 o = col * body * (0.45 + 0.9 * fil) + vec3(1.0, 0.95, 0.98) * pow(facing, 9.0) * 0.45;
+          gl_FragColor = vec4(o * uI, 1.0);
+        }`;
+      const lowPower = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
       function initThree() {
         const T3 = window.THREE;
         if (!T3) return null;
@@ -2782,7 +2851,7 @@
           pm.dispose();
 
           /* the drop: a finely subdivided icosahedron (no poles), deformed on the CPU with analytic normals */
-          const geo = new T3.IcosahedronGeometry(1, 20);
+          const geo = new T3.IcosahedronGeometry(1, lowPower ? 12 : 20);
           const pos = geo.attributes.position, base = Float32Array.from(pos.array), nrm = new Float32Array(pos.array.length);
           geo.setAttribute('normal', new T3.BufferAttribute(nrm, 3));
           const WK = [[1.7, .9, -1.2, .34, .0, .5], [-1.1, 2.0, .8, .27, 1.7, .3], [.7, -1.3, 2.1, .22, 3.1, .2]]; /* kx, ky, kz, speed, phase, weight */
@@ -2811,12 +2880,12 @@
           /* patch the shader. (a) crisp rim: a thin bright edge line plus a soft fresnel falloff in cool white, strongest where light glances
              along the edge. (b) transmission gain + dispersion (see below). Gain: amplify what the glass transmits *relative to the
              background colour*, so the fibres read clearly through the sphere without brightening the charcoal itself. */
-          const glassU = { uRim: { value: 1 }, uGain: { value: 1.9 }, uDisp: { value: .05 }, uT: { value: 0 } };
+          const glassU = { uRim: { value: 1 }, uGain: { value: 1.9 }, uDisp: { value: .05 }, uT: { value: 0 }, uTint: { value: .2 } };
           glass.onBeforeCompile = (sh) => {
             Object.keys(glassU).forEach((k) => { sh.uniforms[k] = glassU[k]; });
             /* #include chunks are not expanded yet at this point, so the transmission chunks are fetched and patched, then substituted in */
             const SC = T3.ShaderChunk;
-            sh.fragmentShader = 'uniform float uRim; uniform float uGain; uniform float uDisp; uniform float uT;\n' + sh.fragmentShader
+            sh.fragmentShader = 'uniform float uRim; uniform float uGain; uniform float uDisp; uniform float uT; uniform float uTint;\n' + sh.fragmentShader
               /* dispersion: red, green and blue refract with slightly different IORs, so edges of what's seen through the glass split into faint spectral fringes */
               .replace('#include <transmission_pars_fragment>', SC.transmission_pars_fragment.replace('vec4 transmittedLight = getTransmissionSample( refractionCoords, roughness, ior );',
                 `vec4 transmittedLight = getTransmissionSample( refractionCoords, roughness, ior );
@@ -2839,7 +2908,7 @@
                   float lit = pow(max(a, 0.0), 2.2), opp = pow(max(-a, 0.0), 2.2);
                   float rimI = 0.38 + 0.9 * lit + 0.55 * opp;
                   /* neutral cool-white edge light: the colour in this piece now comes from the light wave the glass refracts, not from the glass itself */
-                  vec3 spec = vec3(0.86, 0.9, 1.0);
+                  vec3 spec = mix(vec3(0.86, 0.9, 1.0), mix(vec3(0.62, 0.64, 1.0), vec3(1.0, 0.5, 0.74), 0.5 + 0.5 * a), uTint);
                   float band = smoothstep(0.35, 0.8, f) * (1.0 - smoothstep(0.93, 1.0, f));
                   float mask = 0.07 + 0.93 * max(lit, 0.7 * opp);
                   float line = smoothstep(0.84, 0.975, f);
@@ -2850,6 +2919,12 @@
           const drop = new T3.Mesh(geo, glass);
           drop.frustumCulled = false;
           scene.add(drop);
+          /* transparent, so it stays out of the transmission pass; drawn after the glass without depth so it sits inside it */
+          const coreU = { uT: { value: 0 }, uI: { value: 0 } };
+          const core = new T3.Mesh(new T3.SphereGeometry(SPH * .64, lowPower ? 32 : 48, lowPower ? 24 : 32),
+            new T3.ShaderMaterial({ uniforms: coreU, vertexShader: CORE_VS, fragmentShader: CORE_FS, transparent: true, depthTest: false, depthWrite: false, blending: T3.AdditiveBlending }));
+          core.renderOrder = 10;
+          scene.add(core);
 
           /* brand lights: magenta upper-left, coral lower-right, both glancing the rim */
           const mag = new T3.PointLight(0xE6E3FF, 36 * LS * LS, 0, 2); mag.position.set(-3.3 * LS, 2.1 * LS, 1.6 * LS);
@@ -2867,15 +2942,19 @@
               tex.minFilter = tex.magFilter = T3.LinearFilter; tex.generateMipmaps = false;
               backMat.map = tex; backMat.needsUpdate = true;
             },
-            draw(t, pulseV, wake, tX, tY) {
+            draw(t, pulseV, wake, tX, tY, thinkV, flareV, spinV) {
               tex.needsUpdate = true;
               deform(t, WOBBLE * (.7 + .3 * Math.sin(t * .5)));
-              drop.rotation.set(t * .05 + .3, t * .11, 0);
-              drop.scale.setScalar(1 + .016 * Math.sin(t * .9) + .012 * Math.sin(t * 1.7 + 1) + .02 * pulseV);
+              drop.rotation.set(t * .025 + .3, t * .055, 0);
+              drop.scale.setScalar(1 + .008 * Math.sin(t * .9) + .006 * Math.sin(t * 1.7 + 1) + .01 * pulseV);
               drop.position.set(tX * .07 * LS, -tY * .05 * LS, 0);
+              core.position.copy(drop.position);
+              core.rotation.set(spinV * .3 + .4, spinV * .5, 0);
+              core.scale.setScalar(1 + .05 * thinkV + .06 * flareV);
+              coreU.uT.value = t; coreU.uI.value = wake * (.34 + .22 * thinkV + .28 * pulseV + .6 * flareV);
               const li = 13 * LS * LS * (.65 + 1.1 * pulseV) * (.4 + .6 * wake);
               mag.intensity = cor.intensity = li;
-              glassU.uT.value = t; glassU.uRim.value = (.85 + .5 * pulseV) * (.45 + .55 * wake);
+              glassU.uT.value = t; glassU.uTint.value = .2 + .3 * pulseV + .3 * flareV; glassU.uRim.value = (.85 + .5 * pulseV + .6 * flareV) * (.45 + .55 * wake);
               renderer.render(scene, camera);
             }
           };
@@ -2894,9 +2973,10 @@
         drawAtmos(r1);
         drawMotes(r1);
         drawInput(r1);
+        drawGlyphs(r1);
         outputs.forEach((o) => drawBeam(o, r2 * (.72 + .28 * pulseS), chipHit[o.chip]));
-        /* the beams land on their chips */
-        if (mode === 'stage') outputs.forEach((o) => glow(glowCh[o.chip], o.xs[OUTN - 1], o.ys[OUTN - 1], 30, r2 * (.16 + .7 * chipHit[o.chip])));
+        glow(glowWhite, RIM_OUT + 2, CY, 40, r2 * (.08 + .3 * pulseS + .3 * flare));
+        drawMarks(r2);
 
         if (!reduced) {
           /* input packets: brighter bursts that run down a strand and into the focus */
@@ -2911,27 +2991,28 @@
             for (let i = 0; i < 9; i++) {
               const xa = hx - i * 14, xb = hx - (i + 1) * 14;
               if (xb < X0) break;
-              ctx.strokeStyle = `rgba(232,238,255,${(.7 * env * Math.pow(1 - i / 9, 1.6) * (1 - smooth(XF - 140, XF - 10, xa))).toFixed(3)})`; ctx.lineWidth = 1.5 * (1 - i * .06);
+              ctx.strokeStyle = `rgba(232,238,255,${(.7 * env * Math.pow(1 - i / 9, 1.6) * (1 - smooth(RIM_IN - 110, RIM_IN + 6, xa))).toFixed(3)})`; ctx.lineWidth = 1.5 * (1 - i * .06);
               ctx.beginPath(); ctx.moveTo(xa, strandY(p.st, xa)); ctx.lineTo(xb, strandY(p.st, xb)); ctx.stroke();
             }
-            glow(glowWhite, hx, strandY(p.st, hx), 11, .6 * env * (1 - smooth(XF - 140, XF - 10, hx)));
+            glow(glowWhite, hx, strandY(p.st, hx), 11, .6 * env * (1 - smooth(RIM_IN - 110, RIM_IN + 6, hx)));
           });
-          /* output packets: a pulse of that colour travels the beam to its chip */
+          /* output packets: a pulse runs out along each strand and dissolves as the strand ebbs away */
           for (let i = outPulses.length - 1; i >= 0; i--) {
             const p = outPulses[i], u = (T - p.t0) / p.dur;
             if (u < 0) continue;
-            if (u >= 1) { chipHit[p.chip] = Math.min(1, chipHit[p.chip] + (p.chip === 2 ? .6 : .4)); outPulses.splice(i, 1); continue; }
-            const o = outputs[p.chip], sPos = Math.pow(u, 1.5), env = smooth(0, .08, u), n = 12, tail = .5;
+            if (u >= 1) { outPulses.splice(i, 1); continue; }
+            const o = outputs[p.chip], sPos = Math.pow(u, 1.2), env = smooth(0, .08, u) * fadeAt(sPos), n = 12, tail = .4;
+            if (!p.mk && sPos > MARK_S) { p.mk = 1; marks.push({ chip: p.chip, t0: T, big: p.big }); }
             for (let j = 0; j < n; j++) {
               const s0 = sPos - tail * (j + 1) / n, s1 = sPos - tail * j / n;
               if (s1 <= 0) break;
-              const k = Math.pow(1 - j / n, 1.5) * smooth(0, .26, s1), p0 = pt(o.lut, Math.max(s0, 0)), p1 = pt(o.lut, s1), wd = 2.5 + 17.5 * Math.pow(1 - smooth(0, .8, s1), 1.4) * (.04 + .96 * smooth(0, .3, s1));
+              const k = Math.pow(1 - j / n, 1.5) * smooth(0, .06, s1), p0 = pt(o.lut, Math.max(s0, 0)), p1 = pt(o.lut, s1), wd = hwAt(s1);
               ctx.lineWidth = wd * 1.4 + 3; ctx.strokeStyle = `rgba(${o.col.join(',')},${(.16 * env * k).toFixed(3)})`;
               ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
               ctx.lineWidth = 1.8; ctx.strokeStyle = `rgba(${mix(o.col, .8)},${(.9 * env * k).toFixed(3)})`;
               ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
             }
-            const hp = pt(o.lut, sPos), born = smooth(0, .26, sPos);
+            const hp = pt(o.lut, sPos), born = smooth(0, .06, sPos);
             glow(glowCh[p.chip], hp[0], hp[1], 24, .8 * env * born);
             glow(glowWhite, hp[0], hp[1], 7, env * born);
           }
@@ -2947,18 +3028,19 @@
           texCtx.globalCompositeOperation = 'source-over';
           texCtx.fillStyle = BG; texCtx.fillRect(0, 0, n, n);
           texCtx.drawImage(sceneCv, REGION_X * k, 0, REGION * k, REGION * k, 0, 0, n, n);
-          const ca = wake * (.05 + .3 * pulseS), cg = texCtx.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, R * .62 * u);
-          cg.addColorStop(0, `rgba(228,222,255,${ca.toFixed(3)})`); cg.addColorStop(.45, `rgba(200,196,255,${(ca * .3).toFixed(3)})`); cg.addColorStop(1, 'rgba(200,196,255,0)');
-          texCtx.globalCompositeOperation = 'lighter'; texCtx.fillStyle = cg; texCtx.fillRect(0, 0, n, n);
-          three.draw(T, pulseS, wake, tiltX, tiltY);
+          texCtx.globalCompositeOperation = 'lighter';
+          const aa = wake * (.05 + .1 * think + .1 * pulseS + .1 * flare);
+          AURORA.forEach((c, i) => {
+            const ang = spin * (i % 2 ? -1 : 1) * (.8 + i * .15) + i * 1.571, rr = R * (.26 + .08 * Math.sin(T * .4 + i * 2.1)) * u;
+            const bx = n / 2 + Math.cos(ang) * rr, by = n / 2 + Math.sin(ang) * rr * .8, br = R * (.5 + .08 * Math.sin(T * .55 + i)) * u;
+            const g = texCtx.createRadialGradient(bx, by, 0, bx, by, br);
+            g.addColorStop(0, `rgba(${c},${Math.min(aa, .5).toFixed(3)})`); g.addColorStop(.5, `rgba(${c},${(aa * .4).toFixed(3)})`); g.addColorStop(1, `rgba(${c},0)`);
+            texCtx.fillStyle = g; texCtx.fillRect(bx - br, by - br, br * 2, br * 2);
+          });
+          three.draw(T, pulseS, wake, tiltX, tiltY, think, flare, spin);
         }
 
-        /* DOM: chips and caption */
         el.style.setProperty('--ae-wake', wake.toFixed(3));
-        chipsWrap.style.setProperty('--ae-in', r2.toFixed(3));
-        for (let i = 0; i < 3; i++) {
-          if (Math.abs(chipHit[i] - chipShown[i]) > .004) { chipEls[i].style.setProperty('--hit', chipHit[i].toFixed(3)); chipShown[i] = chipHit[i]; }
-        }
       }
 
       function step(dt) {
@@ -2970,9 +3052,13 @@
         pulse *= Math.exp(-dt * 2.2);
         /* pulseS: what the orb actually responds to. `pulse` jumps the instant a wave fires; this swells up over ~0.4s and settles slowly, so nothing pops */
         pulseS += (Math.min(1, pulse) - pulseS) * (1 - Math.exp(-dt * (pulse > pulseS ? 3.2 : 2)));
-        for (let i = 0; i < 3; i++) chipHit[i] *= Math.exp(-dt * 3);
+        think += (clamp(charge / need, 0, 1) - think) * (1 - Math.exp(-dt * 1.6));
+        flare *= Math.exp(-dt * 1.2);
+        if (reveal > .6 && T > nextGlyph && !glyphs.length) { spawnGlyph(0); nextGlyph = T + 2.2 + Math.random() * 2.4; }
+        spin += dt * (.16 + .7 * think + .5 * pulseS);
+        for (let i = 0; i < 3; i++) chipHit[i] *= Math.exp(-dt * 1.6);
         const r2 = (reveal - .5) / .5;
-        if (r2 > .92 && ((charge >= 3 && T - lastWave > 2) || T - lastWave > 4.5)) fireWave();
+        if (r2 > .92 && ((charge >= need && T - lastWave > gapMin) || T - lastWave > gapMax)) fireWave();
       }
 
       /* ---------- loop, visibility, input ---------- */
@@ -2987,6 +3073,7 @@
       function start() { if (reduced || raf) return; last = performance.now(); raf = requestAnimationFrame(frame); }
 
       layout();
+      if (reduced) { spawnGlyph(.45); for (let c = 0; c < 3; c++) marks.push({ chip: c, t0: T - .42 * MARK_LIFE }); }
       render();
       function bootThree() {
         three = initThree();
@@ -4738,176 +4825,89 @@
 </script>
 
 <script>
-  // Hero: headline pins while the laptop holds back, then rises, tilts flat and scales to fit the viewport
-  (function initHeroLaptopScale() {
-    const laptop = document.getElementById('heroLaptop');
+  // Hero: headline pins over the night sky while the showreel peeks up full-width from the fold; scrolling raises it into the sky and crops it into a rounded panel, then scrolls on with the page
+  (function initHeroShowreel() {
+    const media = document.getElementById('heroMedia');
     const textIn = document.getElementById('heroTextInner');
     const bd = document.getElementById('hero-backdrop');
-    const heroEl = document.getElementById('hero-runway');
-    if (!laptop) return;
+    const stageEl = document.getElementById('heroStage');
+    const trackEl = document.getElementById('heroTrack');
+    if (!media || !stageEl || !trackEl) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clamp01 = function (v) { return Math.min(1, Math.max(0, v)); };
     const smooth = function (p) { return p * p * (3 - 2 * p); };
-    function docTop(el) { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; }
-
-    // Showreel parts (a point of light, then a line, then the panel)
-    const screenEl = document.getElementById('heroScreen');
-    const frameEl = document.getElementById('heroFrame');
-    const flare = document.getElementById('heroFlare');
-    const flBlue = document.getElementById('heroFlareBlue');
-    const flLine = document.getElementById('heroFlareLine');
-    const flCore = document.getElementById('heroFlareCore');
-    const glowEl = document.getElementById('heroGlow');
-    const trackEl = document.getElementById('heroTrack');
-    const stageEl = document.getElementById('heroStage');
-    const vidEl = document.getElementById('hero-video');
-    const lerp = function (a, b, t) { return a + (b - a) * t; };
-
-    // Geometry is measured once (and on resize) so the scroll loop only writes transforms - no layout work per frame.
-    const g = { T0: 0, H: 0, W: 0, R: 28, from: 0.72, peak: 1, topPeak: 0, y0: 0, yB: 1, tilt: 10, textTop: 0, textH: 0, pinTop: 112, hold: 0 };
-    let lastW = -1, lastH = -1;
 
     // Small-viewport height: unlike innerHeight it does NOT change when a phone's browser toolbar collapses while scrolling,
     // so the hero geometry is never re-measured (and the sky never rebuilt) mid-scroll.
     const svhProbe = document.getElementById('svhProbe');
     const stableVh = function () { return (svhProbe && svhProbe.offsetHeight) || window.innerHeight || 800; };
 
+    const g = { vw: 0, vh: 0, sl: 0, y0: 0, fz: 0, h0: 0, bx: 0, by: 0, bw: 0, bh: 0, R: 28, yB: 1, K: .4 };
+    let lastW = -1, lastH = -1;
+
     function measure() {
       const mobile = window.innerWidth < 768;
-      const vh = stableVh();
-      g.T0 = vh;   // the screen starts just below the first viewport, in stage coordinates (the stage is pinned at the top of the viewport)
-      g.H = laptop.offsetHeight;
-      const baseW = laptop.offsetWidth;
-      g.W = baseW; g.R = mobile ? 22 : 28;
-      const menuClear = 88, bottomGap = 28;
-      const fit = (vh - menuClear - bottomGap) / Math.max(1, g.H);
-      g.from = mobile ? 0.84 : 0.72;
-      g.peak = Math.max(g.from, Math.min(mobile ? 1.04 : 1.25, (window.innerWidth - 32) / Math.max(1, baseW), fit));
-      g.topPeak = Math.min(g.T0 - vh * 0.12, menuClear + Math.max(0, (vh - menuClear - bottomGap - g.peak * g.H) / 2));   // finished screen sits centred below the menu, so it can be watched
-      g.y0 = 0;
-      g.yB = g.y0 + vh * 0.95;
-      g.tilt = mobile ? 42 : 55;
-      g.vh = vh;
-      g.hold = reduce ? 0 : Math.round(vh * (mobile ? 0.7 : 0.9));   // scroll distance the finished screen stays put, so it can be watched
-      g.heroH = heroEl ? heroEl.offsetHeight : 0;
-      lastW = window.innerWidth; lastH = stableVh();
-      // Size the sky so its white edge lands halfway down the screen in its final position
-      g.K = 0.4;
-      const wend = reduce ? g.T0 + g.H * 0.5 : (g.topPeak + 0.5 * g.peak * g.H) + g.yB * (1 - g.K);
+      const vw = document.documentElement.clientWidth, vh = stableVh();
+      const menuClear = 88, bottomGap = 28, side = mobile ? 16 : 32;
+      g.vw = vw; g.vh = vh; g.R = mobile ? 22 : 28;
+      g.h0 = Math.max(vw * 9 / 16, vh * .8);   // starts wider and taller than the viewport, then crops in
+      g.y0 = Math.round(vh * (mobile ? .84 : .83));   // a sliver of the showreel peeks up from the bottom of the first screen
+      g.fz = mobile ? 48 : 72;                         // ...its top edge feathered into the sky's haze
+      g.bw = Math.min(vw - side * 2, 1120, (vh - menuClear - bottomGap) * 16 / 9);
+      g.bh = g.bw * 9 / 16;
+      g.bx = (vw - g.bw) / 2;
+      g.by = menuClear + Math.max(0, (vh - menuClear - bottomGap - g.bh) / 2);
+      g.yB = vh * .95;
+      g.sl = stageEl.getBoundingClientRect().left;
+      lastW = window.innerWidth; lastH = vh;
+      if (reduce) { stageEl.classList.add('hero-static'); stageEl.style.height = ''; trackEl.style.height = ''; }
+      // Size the sky so its white edge lands halfway down the panel in its final position
+      const panelMid = reduce ? vh + media.offsetHeight * .5 : g.by + g.bh * .5;
+      const wend = reduce ? panelMid : panelMid + g.yB * (1 - g.K);
       if (bd) bd.style.height = Math.round(wend) + 'px';
-      window.__heroSky = { K: g.K, Sf: reduce ? 0 : g.yB, Wend: wend, reduce: reduce, hold: g.hold };
-      // The pinned stage is as tall as the finished screen (+2rem); the track adds the scroll distance for the rise and the hold
-      const Hs = Math.round(g.topPeak + g.peak * g.H + 32);
-      if (stageEl && trackEl) {
-        if (reduce) { stageEl.classList.add('hero-static'); stageEl.style.height = ''; trackEl.style.height = ''; }
-        else { stageEl.classList.remove('hero-static'); stageEl.style.height = Hs + 'px'; trackEl.style.height = Math.round(g.yB + g.hold + Hs) + 'px'; }
-      }
-    }
-
-    function apply(ys, yReal) {
-      const p = reduce ? 1 : clamp01((ys - g.y0) / Math.max(1, g.yB - g.y0));
-      const e = 0.5 * p + 0.5 * smooth(p);
-      const scale = reduce ? 1 : g.from + (g.peak - g.from) * e;
-      const tilt = reduce ? 0 : g.tilt * (1 - smooth(clamp01(p / 0.7)));
-      const ep = 1 - Math.pow(1 - clamp01(p / 0.5), 2.4);   // the point of light climbs into the dark sky early; the screen then opens while pinned
-      const offset = reduce ? 0 : g.T0 + (g.topPeak - g.T0) * ep;   // stage-relative = on-screen, because the stage is pinned
-      laptop.style.transform = 'translate3d(0,' + offset.toFixed(2) + 'px,0) perspective(1400px) rotateX(' + tilt.toFixed(3) + 'deg) scale(' + scale.toFixed(4) + ')';
-
-      // A point of light -> a line -> the full rounded screen
-      const s1 = smooth(clamp01((p - .28) / .30));                    // width opens
-      const s2 = smooth(clamp01((p - .50) / .40));                    // height opens
-      const thick = 2 + (g.H - 2) * s2;
-      const insY = (g.H - thick) / 2, insX = (g.W / 2) * (1 - s1);
-      const rad = Math.min(g.R, thick / 2);
-      if (screenEl) {
-        const cp = 'inset(' + insY.toFixed(1) + 'px ' + insX.toFixed(1) + 'px ' + insY.toFixed(1) + 'px ' + insX.toFixed(1) + 'px round ' + rad.toFixed(1) + 'px)';
-        screenEl.style.clipPath = cp; screenEl.style.webkitClipPath = cp;
-      }
-      if (frameEl) {
-        frameEl.style.inset = insY.toFixed(1) + 'px ' + insX.toFixed(1) + 'px';
-        frameEl.style.borderRadius = rad.toFixed(1) + 'px';
-        frameEl.style.opacity = (smooth(clamp01((p - .30) / .12))).toFixed(3);
-      }
-      if (flare) {
-        const starIn = smooth(clamp01((p - .14) / .16));
-        const streak = smooth(clamp01((p - .22) / .30));
-        const out = 1 - smooth(clamp01((p - .5) / .2));
-        flare.style.opacity = (reduce ? 0 : starIn * out).toFixed(3);
-        const w = g.W * (.06 + 1.1 * streak);
-        flLine.style.width = w.toFixed(1) + 'px'; flBlue.style.width = (w * 1.08).toFixed(1) + 'px';
-        flBlue.style.opacity = (.45 + .55 * smooth(clamp01((p - .22) / .2))).toFixed(3);
-        flCore.style.transform = 'translate(-50%,-50%) scale(' + ((.35 + .65 * starIn) * (1 + .7 * smooth(clamp01((p - .16) / .18))) * (1 - .85 * smooth(clamp01((p - .5) / .2)))).toFixed(3) + ')';
-      }
-      if (glowEl) glowEl.style.opacity = (.8 * smooth(clamp01((p - .55) / .35)) * (1 - smooth(clamp01((ys - g.yB - g.hold) / Math.max(1, g.vh * .45))))).toFixed(3);   // eases away as the screen leaves, so it never meets the header's clipped edge
-      if (vidEl) {   // exposure: the line starts as blown-out light, then the picture develops out of it
-        const ex = reduce ? 0 : 1 - smooth(clamp01((p - .5) / .3));
-        vidEl.style.filter = ex > .004 ? 'brightness(' + (1 + 7 * ex * ex).toFixed(2) + ') saturate(' + (1 + .4 * ex).toFixed(2) + ')' : 'none';
-      }
-
-      if (bd && !reduce) {
-        // Sky: lags the page (parallax) while the screen rises, then travels with the page once it has landed
-        bd.style.transform = 'translate3d(0,' + (-(1 - g.K) * Math.min(ys, g.yB)).toFixed(1) + 'px,0)';
-      }
-      if (textIn) {
-        // Headline: pinned centre, shrinks and drifts up, then fades out as the screen takes over the viewport
-        const t1 = smooth(clamp01(p / 0.6));
-        const sc = reduce ? 1 : 1 - 0.42 * t1;
-        const ty = reduce ? 0 : -(g.vh * 0.17) * t1;
-        const o = reduce ? 1 : 1 - smooth(clamp01((p - 0.2) / 0.3));
-        textIn.style.opacity = o.toFixed(3);
-        textIn.style.transform = 'translate3d(0,' + ty.toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ')';
-      }
-    }
-
-    // Ambient light: copy the video into a 32x18 canvas a few times a second; CSS blows it up and blurs it
-    (function ambientLight() {
-      const v = document.getElementById('hero-video');
-      if (!v || !glowEl) return;
-      const gx = glowEl.getContext('2d');
-      if (!gx) return;
-      let timer = 0, visible = true;
-      // Dark areas become transparent and colours are pushed to full strength, so the glow is light, never grey smoke over the white sky
-      const tick = function () {
-        if (v.readyState < 2) return;
-        try {
-          gx.clearRect(0, 0, 32, 18); gx.drawImage(v, 0, 0, 32, 18);
-          const im = gx.getImageData(0, 0, 32, 18), d = im.data;
-          for (let i = 0; i < d.length; i += 4) {
-            const r = d[i], gg = d[i + 1], b = d[i + 2], mx = Math.max(r, gg, b), mn = Math.min(r, gg, b);
-            const lum = (.2126 * r + .7152 * gg + .0722 * b) / 255, sat = mx ? (mx - mn) / mx : 0, k = mx ? 255 / mx : 0;
-            d[i] = Math.min(255, r * k); d[i + 1] = Math.min(255, gg * k); d[i + 2] = Math.min(255, b * k);
-            d[i + 3] = 255 * Math.min(1, lum * 1.3) * (.25 + .75 * sat);
-          }
-          gx.putImageData(im, 0, 0);
-        } catch (err) { glowEl.style.display = 'none'; }
-      };
-      v.addEventListener('loadeddata', tick);
+      window.__heroSky = { K: g.K, Sf: reduce ? 0 : g.yB, Wend: wend, reduce: reduce, hold: 0 };
       if (reduce) return;
-      const run = function () { if (!timer) timer = setInterval(tick, 120); };
-      const stop = function () { clearInterval(timer); timer = 0; };
-      if ('IntersectionObserver' in window && heroEl) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; visible ? run() : stop(); }, { threshold: 0 }).observe(heroEl);
-      else run();
-    })();
+      // The pinned stage is as tall as the finished panel (+2rem); the track adds the scroll distance for the rise
+      const Hs = Math.round(g.by + g.bh + 32);
+      stageEl.style.height = Hs + 'px';
+      trackEl.style.height = Math.round(g.yB + Hs) + 'px';
+    }
 
-    // Follows the real scroll position exactly (no easing lag)
-    let cur = window.scrollY || 0, raf = 0, last = 0;
-    function frame(now) {
-      const target = window.scrollY || window.pageYOffset || 0;
+    function apply(ys) {
+      if (reduce) return;
+      const p = clamp01(ys / Math.max(1, g.yB));
+      const rise = smooth(clamp01(p / .75));          // climbs into the sky full-width first...
+      const crop = smooth(clamp01((p - .35) / .65));  // ...then crops in to the panel
+      const w = g.vw + (g.bw - g.vw) * crop, h = g.h0 + (g.bh - g.h0) * crop;
+      const s = media.style;
+      s.left = ((g.vw - w) / 2 - g.sl).toFixed(1) + 'px';
+      s.top = (g.y0 + (g.by - g.y0) * rise).toFixed(1) + 'px';
+      s.width = w.toFixed(1) + 'px';
+      s.height = h.toFixed(1) + 'px';
+      s.borderRadius = (g.R * crop).toFixed(1) + 'px';
+      const fz = g.fz * (1 - smooth(clamp01(p / .5)));
+      s.webkitMaskImage = s.maskImage = fz > .5 ? 'linear-gradient(to bottom,transparent,#000 ' + fz.toFixed(1) + 'px)' : 'none';
+      if (bd) bd.style.transform = 'translate3d(0,' + (-(1 - g.K) * Math.min(ys, g.yB)).toFixed(1) + 'px,0)';   // sky lags the page while the panel rises
+      if (textIn) {
+        const t1 = smooth(clamp01(p / .6));
+        textIn.style.opacity = (1 - smooth(clamp01((p - .04) / .26))).toFixed(3);   // gone before the showreel reaches it
+        textIn.style.transform = 'translate3d(0,' + (-(g.vh * .17) * t1).toFixed(2) + 'px,0) scale(' + (1 - .42 * t1).toFixed(4) + ')';
+      }
+    }
+
+    let raf = 0;
+    function frame() {
+      raf = 0;
       if (lastW !== window.innerWidth || lastH !== stableVh()) measure();
-      const dt = Math.min(64, now - (last || now)); last = now;
-      const k = 1; // no follow-lag: the laptop is a pure function of scroll, so it can never trail behind the page and overlap the laurels
-      cur += (target - cur) * k;
-      if (Math.abs(target - cur) < 0.25) cur = target;
-      apply(cur, target);
-      if (cur !== target) raf = requestAnimationFrame(frame); else { raf = 0; last = 0; }
+      apply(window.scrollY || window.pageYOffset || 0);
     }
     function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 
     window.addEventListener('scroll', kick, { passive: true });
     window.addEventListener('resize', kick);
-    window.addEventListener('load', function () { measure(); cur = window.scrollY || 0; apply(cur, cur); });
+    window.addEventListener('load', function () { measure(); frame(); });
     measure();
-    apply(cur, cur);
+    apply(window.scrollY || 0);
 
     // Reveal-on-scroll for laurels + manifesto
     const items = document.querySelectorAll('.reveal');
@@ -4919,6 +4919,7 @@
     } else { items.forEach(function (el) { el.classList.add('is-in'); }); }
   })();
 </script>
+
 <script>
   // Hero network: two depth layers (a dense field of far-off ambient stars and sharp mid-ground constellations) that move at different speeds as you scroll.
   // Geometry (canvas height, parallax constants) comes from window.__heroSky, published by the hero laptop script.
